@@ -360,7 +360,7 @@
 
   /* ----------------------------------------------------------------
      Funnel diagnostics (ADS handoff WEB-11) — GA4 only, never a Google
-     Ads conversion. Used by main.js (form_start, email_click), forms.js,
+     Ads conversion. Used by main.js (vaca_form_start, email_click), forms.js,
      conversion-ux.js and artwork-loader.js (photo_added,
      form_submit_error). Parameters must never carry personal data:
      only form ids, counts, field NAMES and error codes.

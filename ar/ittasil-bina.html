@@ -33,8 +33,10 @@
     ad_personalization: 'denied'
   });
   gtag('set', 'ads_data_redaction', true);
+  var __vacaQA = /[?&]vaca_qa=1(&|$)/.test(location.search);
+  if (__vacaQA) gtag('set', { traffic_type: 'internal' });
   gtag('js', new Date());
-  gtag('config', 'G-1ZGRMFLES7');
+  gtag('config', 'G-1ZGRMFLES7', __vacaQA ? Object.assign({}, { traffic_type: 'internal' }) : {});
   try {
     if (localStorage.getItem('vaca_cookie_consent') === 'accepted') {
       gtag('consent', 'update', {
@@ -277,8 +279,8 @@
 
 <!-- vaca:scripts -->
 <script src="../assets/js/i18n/ar.js?v=399ce127" defer></script>
-<script src="../assets/js/attribution.js?v=20db09f5" defer></script>
-<script src="../assets/js/main.js?v=1f99c0d9" defer></script>
+<script src="../assets/js/attribution.js?v=5b8526f4" defer></script>
+<script src="../assets/js/main.js?v=8da18627" defer></script>
 <script src="../assets/js/conversion-ux.js?v=04f6acd6" defer></script>
 <script src="../assets/js/forms.js?v=dff874fc" defer></script>
 <!-- /vaca:scripts -->

@@ -1104,7 +1104,9 @@ window.resetCookies = function () {
 
 /* ================================================================
    SECTION 11 — FUNNEL DIAGNOSTICS (GA4, ADS handoff WEB-11)
-   form_start  — first focus inside a lead form, once per form per page
+   vaca_form_start — first focus inside a lead form, once per form per page
+                 (own name: GA4 Enhanced Measurement already sends its own
+                 automatic form_start, stabilization 2026-12-04)
                  (portrait, contact, trade, artwork enquiry)
    email_click — any mailto: link; only where on the page, never the address
    Sent through window.vacaFunnelEvent (attribution.js): GA4 events only,
@@ -1129,7 +1131,7 @@ window.resetCookies = function () {
     var id = form.id === 'ai-form-inner' ? 'artwork-form' : form.id;
     if (started[id]) return;
     started[id] = true;
-    send('form_start', { form_id: id, first_field: t.name || t.id || '' });
+    send('vaca_form_start', { form_id: id, first_field: t.name || t.id || '' });
   }, true);
 
   document.addEventListener('click', function (e) {
