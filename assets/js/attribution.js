@@ -16,14 +16,71 @@
      • last_click  — (v2) most recent visit carrying a Google click ID
        (gclid / gbraid / wbraid); only replaced by a newer click.
 
-   Fully self-contained. Touches only the `vaca_attribution` key and
-   never interferes with the cookie / visitor / session system in
-   main.js. Loads before main.js on every page.
+   CONSENT FIRST (ADS handoff WEB-03, option B, owner decision 2026-12-04):
+   nothing is written to the browser before the visitor clicks Accept.
+   Until then the touch lives only in memory (memStore) for the current
+   page, so a form sent from a gclid/utm landing page still carries it.
+   On Accept, main.js fires the 'vaca:consent-granted' event and the
+   in-memory touch is saved. Without an "accepted" choice, any identifier
+   left by older versions of the site is removed on page load.
+   Loads before main.js on every page.
    ================================================================ */
 (function () {
   'use strict';
 
   var KEY = 'vaca_attribution';
+  var CONSENT_KEY = 'vaca_cookie_consent';
+
+  /* Identifiers that may only be stored after Accept. vaca_cookie_consent
+     (the choice itself) and vaca_last_artwork (pre-fills the WhatsApp
+     message the visitor asks for, no identifier) are not gated. */
+  var GATED_LOCAL   = [KEY, 'vaca_visitor_id'];
+  var GATED_SESSION = ['vaca_session_id', 'vaca_session_start', 'vaca_pages_visited',
+                       'vaca_intent_score', 'vaca_lead_source', 'vaca_page_visited', 'vaca_interaction_type'];
+
+  function consentGranted() {
+    try { return localStorage.getItem(CONSENT_KEY) === 'accepted'; } catch (e) { return false; }
+  }
+  window.vacaConsentGranted = consentGranted;
+
+  function purgeGated() {
+    var i;
+    for (i = 0; i < GATED_LOCAL.length; i++)   { try { localStorage.removeItem(GATED_LOCAL[i]); } catch (e) {} }
+    for (i = 0; i < GATED_SESSION.length; i++) { try { sessionStorage.removeItem(GATED_SESSION[i]); } catch (e) {} }
+  }
+
+  /* This page's attribution, kept in memory whatever the consent state */
+  var memStore = null;
+
+  /* Advertising click identifiers: never sent to our CRM before Accept
+     (owner review 2026-12-04). utm_* campaign labels are not identifiers
+     and are kept. */
+  var CLICK_IDS = ['gclid', 'gbraid', 'wbraid', 'fbclid'];
+  function stripClickIds(url) {
+    if (!url) return url;
+    try {
+      var u = new URL(url, window.location.href);
+      var hit = false;
+      for (var i = 0; i < CLICK_IDS.length; i++) { if (u.searchParams.has(CLICK_IDS[i])) { u.searchParams.delete(CLICK_IDS[i]); hit = true; } }
+      return hit ? u.href : url;
+    } catch (e) { return url; }
+  }
+  /* The current page URL as it may be sent to the CRM (source_url etc.) */
+  window.vacaPageUrl = function () {
+    var href = window.location.href;
+    return consentGranted() ? href : stripClickIds(href);
+  };
+
+  /* QA test submissions: open the page with ?vaca_qa=1 (owner rule 2026-12-04).
+     - payload carries qa_test=yes
+     - NO Google Ads conversion is ever sent (explicitly suppressed)
+     - GA4 events go to GA4 only (send_to), renamed qa_<event> so they are
+       not key events, with traffic_type=internal
+     - a GA4 event qa_ads_conversion_suppressed records the label that a real
+       submission would have used, so the Ads wiring can still be verified. */
+  var QA = /[?&]vaca_qa=1(&|$)/.test(window.location.search || '');
+  var GA4_ID = 'G-1ZGRMFLES7';
+  window.vacaIsQA = function () { return QA; };
 
   /* Campaign parameters read from the URL query string */
   var PARAM_FIELDS = [
@@ -82,9 +139,10 @@
   }
 
   try {
-    if (typeof localStorage === 'undefined') return;
+    var granted = consentGranted();
+    if (!granted) purgeGated();
 
-    var store   = safeParse(localStorage.getItem(KEY)) || {};
+    var store   = (granted && safeParse(localStorage.getItem(KEY))) || {};
     var current = buildTouch();
     var now     = nowISO();
     var hasData = hasCampaignData(current);
@@ -115,7 +173,8 @@
       changed = true;
     }
 
-    if (changed) localStorage.setItem(KEY, JSON.stringify(store));
+    if (granted && changed) localStorage.setItem(KEY, JSON.stringify(store));
+    memStore = store;
 
     /* Read-only convenience accessor for debugging / later phases.
        Does not mutate stored state. */
@@ -125,6 +184,13 @@
     /* Never break the page or the cookie/session system */
     try { if (window.console) window.console.warn('[VaCa attribution]', e && e.message); } catch (e2) {}
   }
+
+  /* Accept clicked (main.js): save this page's touch, unless a stored
+     record already exists (first_touch is write-once). */
+  document.addEventListener('vaca:consent-granted', function () {
+    if (!memStore) return;
+    try { if (!localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify(memStore)); } catch (e) {}
+  });
 
   /* ----------------------------------------------------------------
      Phase 2 — Form-binding helper  (v2: last-touch primary fields)
@@ -161,15 +227,24 @@
       last_utm_term: '', last_utm_content: '', last_referrer: '', last_landing_page: '', last_updated_at: '',
       attribution_json: '',
       page_language: '',
+      consent_state: '',
       visitor_id: '', session_id: ''
     };
+    /* WEB-03: the visitor's cookie choice at submit time (granted / denied /
+       not_set), so offline-conversion uploads can respect EU consent rules */
+    try {
+      var choice = localStorage.getItem(CONSENT_KEY);
+      out.consent_state = choice === 'accepted' ? 'granted' : (choice === 'declined' ? 'denied' : 'not_set');
+    } catch (e) { out.consent_state = 'not_set'; }
     try { out.page_language = (document.documentElement.getAttribute('lang') || '').toLowerCase(); } catch (e) {}
     /* Visitor / Session identity (set by main.js §8; independent of attribution) */
     try { out.visitor_id = (localStorage.getItem('vaca_visitor_id')) || ''; } catch (e) {}
     try { out.session_id = (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('vaca_session_id')) || ''; } catch (e) {}
     try {
-      if (typeof localStorage === 'undefined') return out;
-      var raw = localStorage.getItem(KEY);
+      /* Stored record after Accept; otherwise this page's in-memory touch */
+      var raw = '';
+      if (consentGranted()) { try { raw = localStorage.getItem(KEY) || ''; } catch (e) {} }
+      if (!raw && memStore) raw = JSON.stringify(memStore);
       if (!raw) return out;
       var store = safeParse(raw);
       if (!store) return out;
@@ -208,7 +283,26 @@
       }
 
       out.attribution_json = raw;
+
+      /* Before Accept: no click identifiers, and none hidden inside URLs */
+      if (!consentGranted()) {
+        var k2;
+        for (var ci = 0; ci < CLICK_IDS.length; ci++) {
+          k2 = CLICK_IDS[ci];
+          out[k2] = ''; out['first_' + k2] = ''; out['last_' + k2] = '';
+        }
+        out.click_id_captured_at = '';
+        out.first_touch_landing_page = stripClickIds(out.first_touch_landing_page);
+        out.last_landing_page = stripClickIds(out.last_landing_page);
+        out.attribution_json = JSON.stringify({
+          first_touch: { landing_page: out.first_touch_landing_page, referrer: out.referrer,
+                         utm_source: out.first_utm_source, utm_medium: out.first_utm_medium, utm_campaign: out.first_utm_campaign,
+                         utm_term: out.first_utm_term, utm_content: out.first_utm_content },
+          consent: 'not_granted'
+        });
+      }
     } catch (e) {}
+    if (QA) out.qa_test = 'yes';
     return out;
   };
 
@@ -222,17 +316,19 @@
      GA4 events fire (current production behaviour).
      ---------------------------------------------------------------- */
   var VACA_ADS = {
-    id: '',                       /* TODO: 'AW-XXXXXXXXXX' */
+    id: 'AW-18268154934',         /* Google Ads account tag (ADS handoff WEB-01, 2026-12-04) */
     labels: {
-      portrait_inquiry: '',       /* TODO: primary — portrait form */
-      generate_lead:    '',       /* TODO: primary — artwork enquiry form */
-      contact_submit:   '',       /* TODO: primary — contact form */
-      whatsapp_click:   ''        /* TODO: secondary — WhatsApp click */
+      portrait_inquiry:     'tkDKCMvCj88cELbY94ZE', /* primary — "Commission Lead" (7682122059), portrait form */
+      generate_lead:        '',   /* TODO (WEB-10): artwork enquiry form — label from the ADS project */
+      contact_submit:       '',   /* TODO (WEB-10): contact form */
+      trade_inquiry_submit: '',   /* TODO (WEB-10): trade form */
+      whatsapp_click:       ''    /* TODO (WEB-10): secondary — WhatsApp click */
     }
   };
 
   var adsReady = /^AW-\d+$/.test(VACA_ADS.id);
-  if (adsReady && typeof window.gtag === 'function') {
+  /* QA pages (?vaca_qa=1) never configure the Google Ads tag: no Ads request at all */
+  if (adsReady && !QA && typeof window.gtag === 'function') {
     try { window.gtag('config', VACA_ADS.id); } catch (e) {}
   }
 
@@ -242,8 +338,17 @@
   window.vacaTrackConversion = function (eventName, params) {
     params = params || {};
     if (typeof window.gtag !== 'function') return;
-    try { window.gtag('event', eventName, params); } catch (e) {}
     var label = VACA_ADS.labels[eventName];
+    if (QA) {
+      params.traffic_type = 'internal';
+      params.send_to = GA4_ID;
+      try { window.gtag('event', 'qa_' + eventName, params); } catch (e) {}
+      if (adsReady && label) {
+        try { window.gtag('event', 'qa_ads_conversion_suppressed', { send_to: GA4_ID, traffic_type: 'internal', source_event: eventName, would_send_to: VACA_ADS.id + '/' + label }); } catch (e) {}
+      }
+      return;   /* never a Google Ads conversion for a QA submission */
+    }
+    try { window.gtag('event', eventName, params); } catch (e) {}
     if (!adsReady || !label) return;
     try {
       var conv = { send_to: VACA_ADS.id + '/' + label };
@@ -251,5 +356,23 @@
       if (params.transaction_id)      { conv.transaction_id = params.transaction_id; }
       window.gtag('event', 'conversion', conv);
     } catch (e) {}
+  };
+
+  /* ----------------------------------------------------------------
+     Funnel diagnostics (ADS handoff WEB-11) — GA4 only, never a Google
+     Ads conversion. Used by main.js (form_start, email_click), forms.js,
+     conversion-ux.js and artwork-loader.js (photo_added,
+     form_submit_error). Parameters must never carry personal data:
+     only form ids, counts, field NAMES and error codes.
+     ---------------------------------------------------------------- */
+  window.vacaFunnelEvent = function (eventName, params) {
+    if (typeof window.gtag !== 'function') return;
+    var p = {};
+    params = params || {};
+    for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; }
+    try { p.page_language = (document.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase(); } catch (e) {}
+    p.send_to = GA4_ID;   /* funnel diagnostics: GA4 only */
+    if (QA) p.traffic_type = 'internal';
+    try { window.gtag('event', eventName, p); } catch (e) {}
   };
 })();

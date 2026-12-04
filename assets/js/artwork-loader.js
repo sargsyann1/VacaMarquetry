@@ -317,7 +317,11 @@
         aiFieldError(emailInput, T.errEmailValid);
         valid = false;
       }
-      if (!valid) return;
+      if (!valid) {
+        if (window.vacaFunnelEvent) window.vacaFunnelEvent('form_submit_error', { form_id: 'artwork-form', reason: 'validation',
+          fields: [nameInput, emailInput].filter(function (x) { return x.closest('.has-error'); }).map(function (x) { return x.name || x.id; }).join(',') });
+        return;
+      }
 
       submitBtn.disabled = true;
       submitBtn.textContent = T.sending;
@@ -329,8 +333,8 @@
         message:       msgInput ? msgInput.value.trim() : defaultMsg,
         artwork_title: data.title,
         artwork_slug:  slug,
-        artwork_url:   window.location.href,
-        source_url:    window.location.href,
+        artwork_url:   (window.vacaPageUrl ? window.vacaPageUrl() : window.location.href),
+        source_url:    (window.vacaPageUrl ? window.vacaPageUrl() : window.location.href),
         website:       (wrap.querySelector('.hp-field [name="website"]') || {}).value || ''
       };
       /* Phase 2 — attach marketing attribution (hidden payload only) */
@@ -357,6 +361,10 @@
         })
         .catch(function (err) {
           console.error('[artwork-inquiry]', err);
+          if (window.vacaFunnelEvent) {
+            var hm = /HTTP (d+)/.exec((err && err.message) || '');
+            window.vacaFunnelEvent('form_submit_error', { form_id: 'artwork-form', reason: hm ? 'http_' + hm[1] : 'network' });
+          }
           submitBtn.disabled = false;
           submitBtn.textContent = T.send;
           submitBtn.style.opacity = '';

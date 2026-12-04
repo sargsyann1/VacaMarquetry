@@ -4,17 +4,37 @@
 <!-- vaca:head -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Google tag — Consent Mode v2: analytics + ads denied by default; a stored "accepted" choice is restored on every page load -->
+<!-- Google tag — BASIC Consent Mode (ADS handoff WEB-03, owner 2026-12-04): gtag.js is NOT loaded and
+     nothing is sent to Google before the visitor clicks Accept. Calls made before that wait in an
+     in-page queue (window.__vacaGtagQueue); Accept (main.js) or a stored "accepted" choice calls
+     vacaLoadGtag(), which flushes the queue (consent commands first) and loads gtag.js. Decline or
+     leaving the page discards the queue. -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  window.__vacaGtagQueue = [];
+  function gtag(){ if (window.__vacaGtagOn) { dataLayer.push(arguments); } else { window.__vacaGtagQueue.push(arguments); } }
+  window.vacaLoadGtag = function () {
+    if (window.__vacaGtagOn) return;
+    window.__vacaGtagOn = true;
+    var q = window.__vacaGtagQueue, first = [], rest = [], i;
+    for (i = 0; i < q.length; i++) { (q[i][0] === 'consent' || q[i][0] === 'set' ? first : rest).push(q[i]); }
+    for (i = 0; i < first.length; i++) dataLayer.push(first[i]);
+    for (i = 0; i < rest.length; i++) dataLayer.push(rest[i]);
+    window.__vacaGtagQueue = [];
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-1ZGRMFLES7';
+    (document.head || document.documentElement).appendChild(s);
+  };
   gtag('consent', 'default', {
     analytics_storage:  'denied',
     ad_storage:         'denied',
     ad_user_data:       'denied',
-    ad_personalization: 'denied',
-    wait_for_update:    500
+    ad_personalization: 'denied'
   });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('js', new Date());
+  gtag('config', 'G-1ZGRMFLES7');
   try {
     if (localStorage.getItem('vaca_cookie_consent') === 'accepted') {
       gtag('consent', 'update', {
@@ -23,13 +43,9 @@
         ad_user_data:       'granted',
         ad_personalization: 'granted'
       });
+      window.vacaLoadGtag();
     }
   } catch (e) {}
-</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZGRMFLES7"></script>
-<script>
-  gtag('js', new Date());
-  gtag('config', 'G-1ZGRMFLES7');
 </script>
 <meta name="google-site-verification" content="mS7Y14yKCTXGHSx5iCjmXuJjeBPLNYU204IBOsG8za4" />
 <!-- /vaca:head -->
@@ -55,7 +71,7 @@
 <link rel="preload" href="assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.min.css?v=d1238e09">
+<link rel="stylesheet" href="assets/css/style.min.css?v=4a9862ad">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -325,7 +341,7 @@
         <h3>Connect</h3>
         <ul>
           <li><a href="https://www.instagram.com/vacamarquetry" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.facebook.com/share/171k4NAM6L/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=100095359748061" target="_blank" rel="noopener">Facebook</a></li>
           <li><a href="https://youtube.com/@vacamarquetry" target="_blank" rel="noopener">YouTube</a></li>
         </ul>
       </div>
@@ -340,9 +356,9 @@
 <!-- /vaca:footer -->
 
 <!-- vaca:scripts -->
-<script src="assets/js/i18n/en.js?v=69f238b6" defer></script>
-<script src="assets/js/attribution.js?v=27939a71" defer></script>
-<script src="assets/js/main.js?v=e3b242cc" defer></script>
+<script src="assets/js/i18n/en.js?v=cf88a51e" defer></script>
+<script src="assets/js/attribution.js?v=20db09f5" defer></script>
+<script src="assets/js/main.js?v=1f99c0d9" defer></script>
 <!-- /vaca:scripts -->
 </body>
 </html>

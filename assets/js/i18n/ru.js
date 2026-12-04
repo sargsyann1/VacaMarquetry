@@ -165,7 +165,7 @@ window.VACA_I18N = {
     portrait: {
       photosSelected: function (n) { return '&#10003; Выбрано фото: ' + n + ' &middot; нажмите, чтобы изменить'; },
       errSubject: "Выберите сюжет.",
-      errBudget: "Выберите формат или «Пока не знаю».",
+      errBudget: "Выберите ориентировочный бюджет или индивидуальный расчёт.",
       errPhotos: "Добавьте хотя бы одну фотографию.",
       errPhotosMax: "Выберите не более 5 фотографий.",
       errSend: "Произошла ошибка. Попробуйте ещё раз или напишите нам напрямую на vacamarquetrysales@gmail.com"

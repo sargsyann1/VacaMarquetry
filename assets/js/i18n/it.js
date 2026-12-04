@@ -165,7 +165,7 @@ window.VACA_I18N = {
     portrait: {
       photosSelected: function (n) { return '&#10003; ' + n + (n === 1 ? ' foto selezionata' : ' foto selezionate') + ' &middot; tocca per cambiare'; },
       errSubject: "Seleziona il soggetto.",
-      errBudget: "Scegli un formato, oppure “Non so ancora”.",
+      errBudget: "Scegli un budget indicativo, oppure un preventivo personalizzato.",
       errPhotos: "Aggiungi almeno una foto.",
       errPhotosMax: "Puoi caricare al massimo 5 foto.",
       errSend: "Si è verificato un errore. Riprova, oppure scrivici a vacamarquetrysales@gmail.com o su WhatsApp."

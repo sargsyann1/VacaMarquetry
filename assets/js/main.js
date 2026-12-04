@@ -37,6 +37,14 @@ window.vacaLooksLikeBot = function (scope) {
   return false;
 };
 
+/* Consent state (WEB-03): true only after the visitor clicked Accept.
+   attribution.js defines the same check; this copy also covers pages
+   that load main.js alone. */
+function vacaConsented() {
+  if (typeof window.vacaConsentGranted === 'function') return window.vacaConsentGranted();
+  try { return localStorage.getItem('vaca_cookie_consent') === 'accepted'; } catch (e) { return false; }
+}
+
 /* ================================================================
    SECTION 1 — NAV TOGGLE
    ================================================================ */
@@ -175,12 +183,15 @@ window.vacaLooksLikeBot = function (scope) {
 
   btn.addEventListener('click', function (e) {
     var artwork = '', score = 1;
+    var consented = vacaConsented();
     try {
       artwork = sessionStorage.getItem('vaca_last_artwork') || '';
       score   = parseInt(sessionStorage.getItem('vaca_intent_score') || '1');
-      sessionStorage.setItem('vaca_intent_score',     '3');
-      sessionStorage.setItem('vaca_interaction_type', 'WhatsApp Click');
-      sessionStorage.setItem('vaca_lead_source',      'WhatsApp');
+      if (consented) {
+        sessionStorage.setItem('vaca_intent_score',     '3');
+        sessionStorage.setItem('vaca_interaction_type', 'WhatsApp Click');
+        sessionStorage.setItem('vaca_lead_source',      'WhatsApp');
+      }
     } catch (ex) {}
 
     var msg = artwork ? WA.artworkMsg(artwork) : WA.defaultMsg;
@@ -200,12 +211,15 @@ window.vacaLooksLikeBot = function (scope) {
       artwork_context:  artwork || '',
       intent_score:     crm_score,
       incoming_message: msg,
-      source_page:      window.location.href,
+      source_page:      (window.vacaPageUrl ? window.vacaPageUrl() : window.location.href),
       submitted_at:     new Date().toISOString()
     };
     /* Attach marketing attribution — same flat payload the forms send
-       (gclid / gbraid / wbraid / utm_* / visitor_id / session_id …) */
-    try {
+       (gclid / gbraid / wbraid / utm_* / visitor_id / session_id …).
+       WEB-03: only after Accept. A WhatsApp click is not an enquiry
+       submitted to us, so without consent it is logged without any
+       advertising identifier. */
+    if (consented) try {
       var attribution = (window.vacaAttributionPayload && window.vacaAttributionPayload()) || {};
       for (var ak in attribution) {
         if (Object.prototype.hasOwnProperty.call(attribution, ak) && !(ak in payload)) payload[ak] = attribution[ak];
@@ -324,6 +338,9 @@ window.vacaLooksLikeBot = function (scope) {
 
   banner.querySelector('#cookie-accept').addEventListener('click', function () {
     try { localStorage.setItem(KEY, 'accepted'); } catch (e) {}
+    /* WEB-03: from now on identifiers may be stored (attribution.js and
+       §8 listen for this event) */
+    try { document.dispatchEvent(new Event('vaca:consent-granted')); } catch (e) {}
     if (typeof gtag === 'function') {
       /* Same four signals the <head> snippet restores on later page loads */
       gtag('consent', 'update', {
@@ -334,6 +351,8 @@ window.vacaLooksLikeBot = function (scope) {
       });
       gtag('event', 'cookie_consent', { choice: 'accepted' });
     }
+    /* Basic Consent Mode: only now is gtag.js loaded (queue flushed, consent first) */
+    if (typeof window.vacaLoadGtag === 'function') window.vacaLoadGtag();
 
     /* ── Fire CRM payload ──────────────────────────────────────── */
     if (COOKIE_WEBHOOK_URL) {
@@ -405,6 +424,8 @@ window.vacaLooksLikeBot = function (scope) {
     if (typeof gtag === 'function') {
       gtag('event', 'cookie_consent', { choice: 'declined' });
     }
+    /* Basic Consent Mode: nothing queued on this page is ever sent to Google */
+    window.__vacaGtagQueue = [];
     removeBanner(banner);
   });
 })();
@@ -561,9 +582,11 @@ window.vacaLooksLikeBot = function (scope) {
     try {
       var alt = groups[gIdx].images[iIdx].alt || '';
       if (alt) sessionStorage.setItem('vaca_last_artwork', alt);
-      sessionStorage.setItem('vaca_interaction_type', 'Artwork Zoom');
-      var prev = parseInt(sessionStorage.getItem('vaca_intent_score') || '1');
-      if (prev < 3) sessionStorage.setItem('vaca_intent_score', '3');
+      if (vacaConsented()) {
+        sessionStorage.setItem('vaca_interaction_type', 'Artwork Zoom');
+        var prev = parseInt(sessionStorage.getItem('vaca_intent_score') || '1');
+        if (prev < 3) sessionStorage.setItem('vaca_intent_score', '3');
+      }
     } catch (e) {}
   }
 
@@ -877,6 +900,7 @@ window.vacaLooksLikeBot = function (scope) {
            path.indexOf('king-of-ararat')        !== -1 ||
            path.indexOf('black-woman')           !== -1) { score = 2; source = 'Collection';       iType = 'Collection View'; }
 
+  if (!vacaConsented()) return;   /* WEB-03: behaviour tracking only after Accept */
   try {
     var stored = parseInt(sessionStorage.getItem('vaca_intent_score') || '0');
     if (score > stored) {
@@ -965,6 +989,14 @@ window.resetCookies = function () {
     });
   }
 
+  /* WEB-03: identifiers only after Accept — now, or later on this page */
+  if (!vacaConsented()) {
+    document.addEventListener('vaca:consent-granted', initIdentity);
+    return;
+  }
+  initIdentity();
+
+  function initIdentity() {
   try {
     /* Visitor ID — survives across sessions (localStorage) */
     if (!localStorage.getItem('vaca_visitor_id')) {
@@ -981,6 +1013,7 @@ window.resetCookies = function () {
       sessionStorage.setItem('vaca_pages_visited', String(pv + 1));
     }
   } catch (e) {}
+  }
 })();
 
 /* ================================================================
@@ -1067,4 +1100,45 @@ window.resetCookies = function () {
   var s = document.createElement('script');
   s.src = base + 'staging.js?t=' + Date.now();   /* local only: always fresh */
   document.body.appendChild(s);
+})();
+
+/* ================================================================
+   SECTION 11 — FUNNEL DIAGNOSTICS (GA4, ADS handoff WEB-11)
+   form_start  — first focus inside a lead form, once per form per page
+                 (portrait, contact, trade, artwork enquiry)
+   email_click — any mailto: link; only where on the page, never the address
+   Sent through window.vacaFunnelEvent (attribution.js): GA4 events only,
+   no Google Ads conversion and no personal data in the parameters.
+   ================================================================ */
+(function () {
+  'use strict';
+
+  function send(name, params) {
+    if (typeof window.vacaFunnelEvent === 'function') window.vacaFunnelEvent(name, params);
+  }
+
+  var FORMS = 'form#portrait-form, form#contact-form, form#trade-form, #ai-form-inner';
+  var started = {};
+
+  document.addEventListener('focusin', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.hp-field')) return;              /* honeypot: bots only */
+    var form = t.closest(FORMS);
+    if (!form) return;
+    var id = form.id === 'ai-form-inner' ? 'artwork-form' : form.id;
+    if (started[id]) return;
+    started[id] = true;
+    send('form_start', { form_id: id, first_field: t.name || t.id || '' });
+  }, true);
+
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    var where = a.closest('.site-footer') ? 'footer'
+              : a.closest('.site-header, header') ? 'header'
+              : a.closest('form, .form-card, #ai-form-inner') ? 'form'
+              : 'body';
+    send('email_click', { link_location: where, page_path: location.pathname });
+  }, true);
 })();

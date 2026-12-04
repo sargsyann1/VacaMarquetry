@@ -165,7 +165,7 @@ window.VACA_I18N = {
     portrait: {
       photosSelected: function (n) { return '&#10003; الصور المختارة: ' + n + ' &middot; انقروا للتغيير'; },
       errSubject: "يُرجى اختيار موضوع البورتريه.",
-      errBudget: "يُرجى اختيار مقياس، أو «لم أقرّر بعد».",
+      errBudget: "يُرجى اختيار ميزانية تقديرية، أو عرض سعر مخصّص.",
       errPhotos: "يُرجى إضافة صورة واحدة على الأقل.",
       errPhotosMax: "يُرجى اختيار 5 صور كحد أقصى.",
       errSend: "حدث خطأ ما. يُرجى المحاولة مرة أخرى أو مراسلتنا مباشرة على vacamarquetrysales@gmail.com"

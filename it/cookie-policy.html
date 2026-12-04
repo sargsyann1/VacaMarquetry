@@ -4,17 +4,37 @@
 <!-- vaca:head -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Google tag — Consent Mode v2: analytics + ads denied by default; a stored "accepted" choice is restored on every page load -->
+<!-- Google tag — BASIC Consent Mode (ADS handoff WEB-03, owner 2026-12-04): gtag.js is NOT loaded and
+     nothing is sent to Google before the visitor clicks Accept. Calls made before that wait in an
+     in-page queue (window.__vacaGtagQueue); Accept (main.js) or a stored "accepted" choice calls
+     vacaLoadGtag(), which flushes the queue (consent commands first) and loads gtag.js. Decline or
+     leaving the page discards the queue. -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  window.__vacaGtagQueue = [];
+  function gtag(){ if (window.__vacaGtagOn) { dataLayer.push(arguments); } else { window.__vacaGtagQueue.push(arguments); } }
+  window.vacaLoadGtag = function () {
+    if (window.__vacaGtagOn) return;
+    window.__vacaGtagOn = true;
+    var q = window.__vacaGtagQueue, first = [], rest = [], i;
+    for (i = 0; i < q.length; i++) { (q[i][0] === 'consent' || q[i][0] === 'set' ? first : rest).push(q[i]); }
+    for (i = 0; i < first.length; i++) dataLayer.push(first[i]);
+    for (i = 0; i < rest.length; i++) dataLayer.push(rest[i]);
+    window.__vacaGtagQueue = [];
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-1ZGRMFLES7';
+    (document.head || document.documentElement).appendChild(s);
+  };
   gtag('consent', 'default', {
     analytics_storage:  'denied',
     ad_storage:         'denied',
     ad_user_data:       'denied',
-    ad_personalization: 'denied',
-    wait_for_update:    500
+    ad_personalization: 'denied'
   });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('js', new Date());
+  gtag('config', 'G-1ZGRMFLES7');
   try {
     if (localStorage.getItem('vaca_cookie_consent') === 'accepted') {
       gtag('consent', 'update', {
@@ -23,13 +43,9 @@
         ad_user_data:       'granted',
         ad_personalization: 'granted'
       });
+      window.vacaLoadGtag();
     }
   } catch (e) {}
-</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZGRMFLES7"></script>
-<script>
-  gtag('js', new Date());
-  gtag('config', 'G-1ZGRMFLES7');
 </script>
 <meta name="google-site-verification" content="mS7Y14yKCTXGHSx5iCjmXuJjeBPLNYU204IBOsG8za4" />
 <!-- /vaca:head -->
@@ -53,7 +69,7 @@
 <link rel="preload" href="../assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.min.css?v=d1238e09">
+<link rel="stylesheet" href="../assets/css/style.min.css?v=4a9862ad">
 <link rel="icon" type="image/x-icon" href="../favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
@@ -133,7 +149,7 @@
     <div class="container section-header center">
       <span class="eyebrow">Le Tue Scelte</span>
       <h1>Informativa sui Cookie</h1>
-      <p class="legal-meta">Ultimo aggiornamento: 23 settembre 2026</p>
+      <p class="legal-meta">Ultimo aggiornamento: 4 dicembre 2026</p>
     </div>
   </section>
 
@@ -143,7 +159,7 @@
       <p>Questa pagina descrive i cookie e le tecnologie simili (il &laquo;local storage&raquo; e il &laquo;session storage&raquo; del browser) utilizzati su <strong>vacamarquetry.shop</strong>. Per il trattamento dei dati personali in generale, consulta la nostra <a href="privacy.html">Informativa sulla privacy</a>.</p>
 
       <h2>1. La tua scelta sui cookie</h2>
-      <p>Alla prima visita un banner ti consente di <strong>accettare</strong> o <strong>rifiutare</strong> i cookie di analisi e di misurazione pubblicitaria. Nulla della categoria 4 viene attivato senza il tuo consenso; i dati di attribuzione di prima parte della categoria 3 restano nel tuo browser e ci vengono inviati solo insieme a una richiesta. Puoi modificare la tua scelta in qualsiasi momento:</p>
+      <p>Alla prima visita un banner ti consente di <strong>accettare</strong> o <strong>rifiutare</strong> i cookie di analisi e di misurazione pubblicitaria. Nulla delle categorie 3 e 4 viene memorizzato o attivato senza il tuo consenso. Puoi modificare la tua scelta in qualsiasi momento:</p>
       <p><button type="button" id="cookie-reset" class="btn btn-secondary">Modifica le preferenze sui cookie</button></p>
       <p id="cookie-reset-note" class="legal-meta" style="display:none;">La tua scelta precedente è stata cancellata. Il banner dei cookie riapparirà al ricaricamento della pagina.</p>
 
@@ -154,12 +170,13 @@
         <thead><tr><th>Nome</th><th>Tipo</th><th>Finalità</th><th>Durata</th></tr></thead>
         <tbody>
           <tr><td><code>vaca_cookie_consent</code></td><td>Local storage</td><td>Ricorda se hai accettato o rifiutato i cookie</td><td>Finché non la cancelli o modifichi la tua scelta</td></tr>
+          <tr><td><code>vaca_last_artwork</code></td><td>Session storage</td><td>L&rsquo;ultima opera che hai ingrandito, usata solo per precompilare il messaggio WhatsApp che scegli di inviare</td><td>Fino alla chiusura della scheda</td></tr>
         </tbody>
       </table>
       </div>
 
-      <h2>3. Attribuzione delle richieste (prima parte)</h2>
-      <p>Conservati solo nel tuo browser dal nostro sito. Questi valori ci aiutano a capire quale pagina o campagna ha generato una richiesta. Ci vengono inviati <em>solo</em> quando invii un modulo o fai clic su un pulsante WhatsApp, insieme alla richiesta.</p>
+      <h2>3. Attribuzione delle richieste (prima parte, solo con il tuo consenso)</h2>
+      <p>Conservati solo nel tuo browser dal nostro sito, e solo dopo che hai fatto clic su <strong>accetta</strong>. Questi valori ci aiutano a capire quale pagina o campagna ha generato una richiesta. Ci vengono inviati <em>solo</em> quando invii un modulo o fai clic su un pulsante WhatsApp, insieme alla richiesta. Senza il tuo consenso non viene memorizzato nulla: un modulo inviato contiene l&rsquo;indirizzo della pagina da cui lo invii e gli eventuali parametri di campagna (utm), ma nessun identificativo di clic pubblicitario, e un clic su WhatsApp viene registrato senza nessuno di questi dati.</p>
       <div class="table-wrap">
       <table>
         <thead><tr><th>Nome</th><th>Tipo</th><th>Finalità</th><th>Durata</th></tr></thead>
@@ -167,7 +184,7 @@
           <tr><td><code>vaca_attribution</code></td><td>Local storage</td><td>Pagina di arrivo, sito di provenienza, parametri di campagna (utm_*) e identificativi di clic pubblicitari (gclid, gbraid, wbraid, fbclid) dei link che hai seguito</td><td>Finché non cancelli i dati del browser</td></tr>
           <tr><td><code>vaca_visitor_id</code></td><td>Local storage</td><td>Identificativo casuale che collega le visite successive dallo stesso browser</td><td>Finché non cancelli i dati del browser</td></tr>
           <tr><td><code>vaca_session_id</code>, <code>vaca_session_start</code>, <code>vaca_pages_visited</code></td><td>Session storage</td><td>Identifica la visita in corso e conta le pagine visualizzate</td><td>Fino alla chiusura della scheda</td></tr>
-          <tr><td><code>vaca_intent_score</code>, <code>vaca_lead_source</code>, <code>vaca_page_visited</code>, <code>vaca_interaction_type</code>, <code>vaca_last_artwork</code></td><td>Session storage</td><td>Le sezioni e le opere visualizzate durante la visita, usate per precompilare e dare priorità alla tua richiesta</td><td>Fino alla chiusura della scheda</td></tr>
+          <tr><td><code>vaca_intent_score</code>, <code>vaca_lead_source</code>, <code>vaca_page_visited</code>, <code>vaca_interaction_type</code></td><td>Session storage</td><td>Le sezioni e le opere visualizzate durante la visita, usate per precompilare e dare priorità alla tua richiesta</td><td>Fino alla chiusura della scheda</td></tr>
         </tbody>
       </table>
       </div>
@@ -182,7 +199,7 @@
         </tbody>
       </table>
       </div>
-      <p>Questi servizi sono forniti da Google; consulta <a href="https://policies.google.com/technologies/partner-sites?hl=it" target="_blank" rel="noopener">Come Google utilizza le informazioni dei siti che usano i suoi servizi</a>. Finché non accetti, i tag di Google funzionano in modalità limitata, senza cookie (Google Consent Mode).</p>
+      <p>Questi servizi sono forniti da Google; consulta <a href="https://policies.google.com/technologies/partner-sites?hl=it" target="_blank" rel="noopener">Come Google utilizza le informazioni dei siti che usano i suoi servizi</a>. Finché non accetti, nessun tag di Google viene caricato e nulla viene inviato a Google.</p>
 
       <h2>5. Servizi di terze parti</h2>
       <p>Facendo clic su un pulsante WhatsApp si apre WhatsApp (Meta), mentre i link a Instagram, Facebook o YouTube aprono i rispettivi servizi. Una volta lasciato il nostro sito si applicano le loro informative sui cookie.</p>
@@ -226,7 +243,7 @@
         <h3>Seguici</h3>
         <ul>
           <li><a href="https://www.instagram.com/vacamarquetry" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.facebook.com/share/171k4NAM6L/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=100095359748061" target="_blank" rel="noopener">Facebook</a></li>
           <li><a href="https://youtube.com/@vacamarquetry" target="_blank" rel="noopener">YouTube</a></li>
         </ul>
       </div>
@@ -241,9 +258,9 @@
 <!-- /vaca:footer -->
 
 <!-- vaca:scripts -->
-<script src="../assets/js/i18n/it.js?v=2eece5bd" defer></script>
-<script src="../assets/js/attribution.js?v=27939a71" defer></script>
-<script src="../assets/js/main.js?v=e3b242cc" defer></script>
+<script src="../assets/js/i18n/it.js?v=1ee3cf6c" defer></script>
+<script src="../assets/js/attribution.js?v=20db09f5" defer></script>
+<script src="../assets/js/main.js?v=1f99c0d9" defer></script>
 <!-- /vaca:scripts -->
 <script>
 (function () {

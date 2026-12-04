@@ -151,6 +151,8 @@
   var aw = document.getElementById('ai-form-inner');
   if (aw) markRequired(aw);
 
+  var funnel = function (n, p) { if (window.vacaFunnelEvent) window.vacaFunnelEvent(n, p); };
+
   /* Capture phase on document: runs before each page's own submit handler */
   document.addEventListener('submit', function (e) {
     var form = e.target;
@@ -166,6 +168,7 @@
     }
     if (up && up.error) {
       e.preventDefault(); e.stopImmediatePropagation();
+      funnel('form_submit_error', { form_id: form.id, reason: 'photo_invalid' });
       up.zone.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
@@ -183,6 +186,10 @@
     if (first) {
       e.preventDefault();
       e.stopImmediatePropagation();
+      /* WEB-11: field NAMES only, never what was typed */
+      funnel('form_submit_error', { form_id: form.id, reason: 'validation',
+        fields: Array.prototype.map.call(form.querySelectorAll('[aria-invalid="true"], .has-error [name]'), function (x) { return x.name; })
+          .filter(function (v, i, a) { return v && a.indexOf(v) === i; }).join(',') });
       first.focus({ preventScroll: true });
       first.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;

@@ -77,6 +77,23 @@
     else if (typeof gtag === 'function') { gtag('event', eventName, params); }
   }
 
+  /* Funnel diagnostics (WEB-11): GA4 only, no personal data */
+  function funnel(eventName, params) {
+    if (window.vacaFunnelEvent) window.vacaFunnelEvent(eventName, params);
+  }
+  /* Field NAMES (never values) that hold an error after validation */
+  function errorFields(form) {
+    var out = [];
+    form.querySelectorAll('.has-error [name]').forEach(function (el) {
+      if (out.indexOf(el.name) === -1) out.push(el.name);
+    });
+    return out.join(',');
+  }
+  function sendError(formId, err) {
+    var m = /HTTP (\d+)/.exec((err && err.message) || '');
+    funnel('form_submit_error', { form_id: formId, reason: m ? 'http_' + m[1] : 'network' });
+  }
+
   function looksLikeBot(form) {
     return window.vacaLooksLikeBot && window.vacaLooksLikeBot(form);
   }
@@ -110,6 +127,36 @@
         uploadText.innerHTML = n > 0 ? P.photosSelected(n) : uploadIdle;
       });
     }
+    if (photoInput) {
+      photoInput.addEventListener('change', function () {
+        var n = photoInput.files ? photoInput.files.length : 0;
+        if (n > 0) funnel('photo_added', { form_id: 'portrait-form', count: n });
+      });
+    }
+
+    /* Deep-link pre-fill (WEB-08): ?subject=pet|person|family|home and
+       ?occasion=gift|anniversary|memorial|personal pre-select the matching
+       option. Option VALUES are the English ones in every language, so one
+       map serves all pages. Unknown values, or an option a page does not
+       have (the Italian form has no occasion field), are ignored. */
+    (function () {
+      var qs;
+      try { qs = new URLSearchParams(window.location.search); } catch (e) { return; }
+      var MAP = {
+        subject_type: { param: 'subject',  values: { person: 'Person', pet: 'Pet', family: 'Family', home: 'Landmark or Home' } },
+        occasion:     { param: 'occasion', values: { gift: 'Gift', anniversary: 'Anniversary', memorial: 'Memorial', personal: 'Personal Collection' } }
+      };
+      Object.keys(MAP).forEach(function (field) {
+        var raw = (qs.get(MAP[field].param) || '').trim().toLowerCase();
+        var want = MAP[field].values[raw];
+        var sel = form.querySelector('select[name="' + field + '"]');
+        if (!want || !sel || sel.value) return;
+        var ok = Array.prototype.some.call(sel.options, function (o) { return o.value === want; });
+        if (!ok) return;
+        sel.value = want;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    })();
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -132,7 +179,7 @@
       var photoCount = (photosEl && photosEl.files) ? photosEl.files.length : 0;
       if (photoCount === 0) { h.fieldError(photosEl, P.errPhotos); valid = false; }
       else if (photoCount > 5) { h.fieldError(photosEl, P.errPhotosMax); valid = false; }
-      if (!valid) return;
+      if (!valid) { funnel('form_submit_error', { form_id: 'portrait-form', reason: 'validation', fields: errorFields(form) }); return; }
 
       h.setLoading(true);
 
@@ -140,7 +187,7 @@
       if (photoCount === 0 && fd.delete) fd.delete('photos');
       fd.append('photos_count', String(photoCount));
       if (LANG !== 'en') fd.append('language', LANG);
-      fd.append('source_url', window.location.href);
+      fd.append('source_url', (window.vacaPageUrl ? window.vacaPageUrl() : window.location.href));
       var attr = attribution();
       for (var ak in attr) {
         if (Object.prototype.hasOwnProperty.call(attr, ak)) fd.append(ak, attr[ak]);
@@ -162,6 +209,7 @@
         })
         .catch(function (err) {
           console.error('[portrait-form]', err);
+          sendError('portrait-form', err);
           h.setLoading(false);
           h.formError(P.errSend);
         });
@@ -192,7 +240,7 @@
       if (!nameEl.value.trim()) { h.fieldError(nameEl, T.errName); valid = false; }
       if (!checkEmail(h, emailEl)) valid = false;
       if (!msgEl.value.trim()) { h.fieldError(msgEl, C.errMessage); valid = false; }
-      if (!valid) return;
+      if (!valid) { funnel('form_submit_error', { form_id: 'contact-form', reason: 'validation', fields: errorFields(form) }); return; }
 
       h.setLoading(true);
 
@@ -200,7 +248,7 @@
         name:       nameEl.value.trim(),
         email:      emailEl.value.trim(),
         message:    msgEl.value.trim(),
-        source_url: window.location.href,
+        source_url: (window.vacaPageUrl ? window.vacaPageUrl() : window.location.href),
         website:    honeypot(form)
       };
       var attr = attribution();
@@ -221,6 +269,7 @@
         })
         .catch(function (err) {
           console.error('[contact-form]', err);
+          sendError('contact-form', err);
           h.setLoading(false);
           h.formError(C.errSend);
         });
@@ -258,7 +307,7 @@
       if (!companyEl.value.trim()) { h.fieldError(companyEl, D.errCompany); valid = false; }
       if (!contactEl.value.trim()) { h.fieldError(contactEl, D.errContact); valid = false; }
       if (!checkEmail(h, emailEl)) valid = false;
-      if (!valid) return;
+      if (!valid) { funnel('form_submit_error', { form_id: 'trade-form', reason: 'validation', fields: errorFields(form) }); return; }
 
       h.setLoading(true);
 
@@ -271,7 +320,7 @@
         scale:        val('scale'),
         budget:       val('budget'),
         notes:        val('notes'),
-        source_url:   window.location.href,
+        source_url:   (window.vacaPageUrl ? window.vacaPageUrl() : window.location.href),
         website:      honeypot(form)
       };
       var attr = attribution();
@@ -293,6 +342,7 @@
         })
         .catch(function (err) {
           console.error('[VaCa Trade]', err);
+          sendError('trade-form', err);
           h.setLoading(false);
           h.formError(D.errSend);
         });

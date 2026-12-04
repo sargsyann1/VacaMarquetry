@@ -19,6 +19,13 @@ ErrorDocument 404 /404.html
   # DirectoryIndex lookup of index.html never loops.
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
   RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+
+  # Legacy / short URLs that returned 404 (ADS handoff WEB-12, 2026-12-04).
+  # The query string (gclid, utm_*) is kept by default.
+  RewriteRule ^contact/?$          /contact.html              [R=301,L,NC]
+  RewriteRule ^custom-portraits?/?$ /custom-portraits.html    [R=301,L,NC]
+  RewriteRule ^gifts?/?$           /wood-anniversary-gift.html [R=301,L,NC]
+  RewriteRule ^luxury-art/?$       /collection.html           [R=301,L,NC]
 </IfModule>
 
 <IfModule mod_headers.c>

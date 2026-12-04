@@ -4,17 +4,37 @@
 <!-- vaca:head -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Google tag — Consent Mode v2: analytics + ads denied by default; a stored "accepted" choice is restored on every page load -->
+<!-- Google tag — BASIC Consent Mode (ADS handoff WEB-03, owner 2026-12-04): gtag.js is NOT loaded and
+     nothing is sent to Google before the visitor clicks Accept. Calls made before that wait in an
+     in-page queue (window.__vacaGtagQueue); Accept (main.js) or a stored "accepted" choice calls
+     vacaLoadGtag(), which flushes the queue (consent commands first) and loads gtag.js. Decline or
+     leaving the page discards the queue. -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  window.__vacaGtagQueue = [];
+  function gtag(){ if (window.__vacaGtagOn) { dataLayer.push(arguments); } else { window.__vacaGtagQueue.push(arguments); } }
+  window.vacaLoadGtag = function () {
+    if (window.__vacaGtagOn) return;
+    window.__vacaGtagOn = true;
+    var q = window.__vacaGtagQueue, first = [], rest = [], i;
+    for (i = 0; i < q.length; i++) { (q[i][0] === 'consent' || q[i][0] === 'set' ? first : rest).push(q[i]); }
+    for (i = 0; i < first.length; i++) dataLayer.push(first[i]);
+    for (i = 0; i < rest.length; i++) dataLayer.push(rest[i]);
+    window.__vacaGtagQueue = [];
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-1ZGRMFLES7';
+    (document.head || document.documentElement).appendChild(s);
+  };
   gtag('consent', 'default', {
     analytics_storage:  'denied',
     ad_storage:         'denied',
     ad_user_data:       'denied',
-    ad_personalization: 'denied',
-    wait_for_update:    500
+    ad_personalization: 'denied'
   });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('js', new Date());
+  gtag('config', 'G-1ZGRMFLES7');
   try {
     if (localStorage.getItem('vaca_cookie_consent') === 'accepted') {
       gtag('consent', 'update', {
@@ -23,13 +43,9 @@
         ad_user_data:       'granted',
         ad_personalization: 'granted'
       });
+      window.vacaLoadGtag();
     }
   } catch (e) {}
-</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZGRMFLES7"></script>
-<script>
-  gtag('js', new Date());
-  gtag('config', 'G-1ZGRMFLES7');
 </script>
 <meta name="google-site-verification" content="mS7Y14yKCTXGHSx5iCjmXuJjeBPLNYU204IBOsG8za4" />
 <!-- /vaca:head -->
@@ -54,7 +70,7 @@
 <link rel="preload" href="../assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.min.css?v=d1238e09">
+<link rel="stylesheet" href="../assets/css/style.min.css?v=4a9862ad">
 <link rel="icon" type="image/x-icon" href="../favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
@@ -314,34 +330,6 @@
           <div>
             <h3>Erhalten Sie Ihre private Vorschau <span style="font-family:var(--font-editorial); font-style:italic; color:var(--brass); font-size:0.9em;">(innerhalb von 24 Stunden)</span></h3>
             <p class="opacity-75">Wir übersetzen Ihre Fotografie in eine polygonale Vorschau, die genau zeigt, wie Ihr Porträt in Holz komponiert wird &mdash; kostenlos und unverbindlich.</p>
-            <!-- Visual audit 2026-09: photo → preview → wood journey.
-                 Replaces the-lion-within/detail-01.jpg (low-res, not a preview).
-                 Staging placeholders until one real commission is documented. -->
-            <div class="preview-journey" data-stage-only>
-              <div class="img-required" role="img" data-staging="portrait-before" aria-label="Bild benötigt: die Vorlage des Kunden">
-                <span class="img-required__tag">Bild benötigt &middot; 1</span>
-                <strong class="img-required__title">Die Fotografie des Kunden</strong>
-                <dl><dt>Zweck</dt><dd>Zeigen, was der Kunde sendet (mit Erlaubnis)</dd>
-                <dt>Empfohlen</dt><dd>1:1 &middot; 800&times;800px</dd>
-                <dt>Status</dt><dd>Dokumentierter Auftrag ausstehend</dd></dl>
-              </div>
-              <span class="preview-journey__arrow" aria-hidden="true">&rarr;</span>
-              <div class="img-required" role="img" data-staging="portrait-preview" aria-label="Bild benötigt: die digitale polygonale Vorschau">
-                <span class="img-required__tag">Bild benötigt &middot; 2</span>
-                <strong class="img-required__title">Die digitale Vorschau</strong>
-                <dl><dt>Zweck</dt><dd>Die polygonale Vorschau, gesendet innerhalb von 24 Stunden</dd>
-                <dt>Empfohlen</dt><dd>1:1 &middot; 800&times;800px</dd>
-                <dt>Status</dt><dd>Dokumentierter Auftrag ausstehend</dd></dl>
-              </div>
-              <span class="preview-journey__arrow" aria-hidden="true">&rarr;</span>
-              <div class="img-required" role="img" data-staging="portrait-result" aria-label="Bild benötigt: das fertige Intarsienporträt">
-                <span class="img-required__tag">Bild benötigt &middot; 3</span>
-                <strong class="img-required__title">Das fertige Porträt in Holz</strong>
-                <dl><dt>Zweck</dt><dd>Dasselbe Motiv, von Hand vollendet</dd>
-                <dt>Empfohlen</dt><dd>1:1 &middot; 800&times;800px</dd>
-                <dt>Status</dt><dd>Dokumentierter Auftrag ausstehend</dd></dl>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -508,6 +496,38 @@
   </section>
 
   <!-- ================================================================
+       DOCUMENTED RECORD (WEB-06, 2026-12-04) — only exhibitions and the
+       certificate already documented on the exhibitions page. No reviews
+       or commissions are shown until real ones exist (owner decision).
+  ================================================================= -->
+  <section class="record-section" aria-labelledby="record-title">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow">Ein dokumentierter Weg</span>
+        <h2 class="section-title" id="record-title" style="text-align:center;">Öffentlich ausgestellt, in Italien und Dubai</h2>
+        <div class="seam center"></div>
+        <p class="opacity-75 record-lead">Die Arbeit hinter jedem Auftrag wurde ausgestellt und offiziell anerkannt. Jeder Eintrag ist auf unserer Ausstellungsseite mit Fotos dokumentiert.</p>
+      </div>
+      <div class="record-grid">
+        <figure class="record-card">
+          <a href="ausstellungen.html" class="record-card__media"><picture><source type="image/webp" srcset="../assets/images/exhibitions/dubai/dubai-03-480.webp 480w, ../assets/images/exhibitions/dubai/dubai-03-800.webp 800w, ../assets/images/exhibitions/dubai/dubai-03-1200.webp 1200w, ../assets/images/exhibitions/dubai/dubai-03.webp 1800w" sizes="(max-width: 700px) 100vw, 33vw"><img src="../assets/images/exhibitions/dubai/dubai-03.jpg" width="1800" height="1200" alt="World Art Dubai 2024 — Strength in Harmony und Black Woman auf Staffeleien mit Ausstellungsschildern" loading="lazy"></picture></a>
+          <figcaption><span class="record-card__where">Dubai &middot; März 2024</span><strong class="record-card__what">World Art Dubai</strong><span class="record-card__note">Dubai World Trade Centre</span></figcaption>
+        </figure>
+        <figure class="record-card">
+          <a href="ausstellungen.html" class="record-card__media"><picture><source type="image/webp" srcset="../assets/images/exhibitions/italy-exhibition/italy-expo-01-480.webp 480w, ../assets/images/exhibitions/italy-exhibition/italy-expo-01-800.webp 800w, ../assets/images/exhibitions/italy-exhibition/italy-expo-01.webp 924w" sizes="(max-width: 700px) 100vw, 33vw"><img src="../assets/images/exhibitions/italy-exhibition/italy-expo-01.jpg" width="924" height="2000" alt="Intarsienporträt Black Woman auf einer Staffelei in der Chiesa di Santa Caterina, Lucca — VaCa Marquetry, Ausstellung Italien I" loading="lazy"></picture></a>
+          <figcaption><span class="record-card__where">Lucca &middot; Italien</span><strong class="record-card__what">Chiesa di Santa Caterina</strong><span class="record-card__note">Ausstellung I</span></figcaption>
+        </figure>
+        <figure class="record-card">
+          <a href="ausstellungen.html" class="record-card__media"><picture><source type="image/webp" srcset="../assets/images/exhibitions/italy-exhibition-2/italy2-01-480.webp 480w, ../assets/images/exhibitions/italy-exhibition-2/italy2-01-800.webp 800w, ../assets/images/exhibitions/italy-exhibition-2/italy2-01.webp 1080w" sizes="(max-width: 700px) 100vw, 33vw"><img src="../assets/images/exhibitions/italy-exhibition-2/italy2-01.jpg" width="1080" height="1178" alt="Gesù — VaCa Marquetry im Pala Todisco, San Giuliano Terme" loading="lazy"></picture></a>
+          <figcaption><span class="record-card__where">San Giuliano Terme &middot; Italien</span><strong class="record-card__what">Ges&ugrave; &mdash; Pala Todisco</strong><span class="record-card__note">Ausstellung II</span></figcaption>
+        </figure>
+      </div>
+      <p class="record-cert"><span aria-hidden="true">&#9670;</span> Anerkennungsurkunde &middot; San Giuliano Terme &middot; 2023</p>
+      <p class="text-center"><a href="ausstellungen.html" class="btn btn-ghost">Alle Ausstellungen ansehen</a></p>
+    </div>
+  </section>
+
+  <!-- ================================================================
        PRICING TIERS
   ================================================================= -->
   <section id="pricing" class="section-soft">
@@ -597,18 +617,6 @@
             </select>
           </div>
           <div class="field">
-            <label for="cp-size">Gewünschte Größe</label>
-            <select id="cp-size" name="size" required>
-              <option value="">Bitte wählen</option>
-              <option value="Intimate">Kabinett</option>
-              <option value="Signature">Signature</option>
-              <option value="Masterwork">Meisterwerk</option>
-              <option value="Not Sure Yet">Noch unsicher</option>
-            </select>
-          </div>
-        </div>
-        <div class="field-row">
-          <div class="field">
             <label for="cp-occasion">Anlass <span style="opacity:0.5;">(optional)</span></label>
             <select id="cp-occasion" name="occasion">
               <option value="">Bitte wählen</option>
@@ -619,17 +627,19 @@
               <option value="Other">Sonstiges</option>
             </select>
           </div>
-          <div class="field">
-            <label for="cp-budget">Bevorzugtes Format</label>
-            <select id="cp-budget" name="budget" required>
-              <option value="">Bitte wählen</option>
-              <option value="Under €700">Kabinett</option>
-              <option value="€700–€1,300">Kabinett, in größerem Format</option>
-              <option value="€1,300–€2,500">Signature</option>
-              <option value="€2,500+">Meisterwerk</option>
-              <option value="Prefer to Discuss">Noch unsicher &mdash; lassen Sie uns sprechen</option>
-            </select>
-          </div>
+        </div>
+        <div class="field field--budget">
+          <label for="cp-budget">Geschätztes Budget</label>
+          <select id="cp-budget" name="budget" required aria-describedby="cp-budget-hint">
+            <option value="">Bitte wählen</option>
+            <option value="EUR 200–400">200–400 EUR</option>
+            <option value="EUR 400–700">400–700 EUR</option>
+            <option value="EUR 700–1,000">700–1.000 EUR</option>
+            <option value="EUR 1,000–2,000">1.000–2.000 EUR</option>
+            <option value="EUR 2,000+">Über 2.000 EUR</option>
+            <option value="Personalized quotation">Ich wünsche ein persönliches Angebot</option>
+          </select>
+          <p class="field-hint" id="cp-budget-hint">Nur eine Orientierung: Sie hilft uns, das passende Format vorzuschlagen, und bleibt vertraulich.</p>
         </div>
         <div class="field">
           <label for="cp-notes">Möchten Sie uns noch etwas mitteilen? <span style="opacity:0.5;">(optional)</span></label>
@@ -769,7 +779,7 @@
         <h3>Folgen</h3>
         <ul>
           <li><a href="https://www.instagram.com/vacamarquetry" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.facebook.com/share/171k4NAM6L/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=100095359748061" target="_blank" rel="noopener">Facebook</a></li>
           <li><a href="https://youtube.com/@vacamarquetry" target="_blank" rel="noopener">YouTube</a></li>
         </ul>
       </div>
@@ -784,11 +794,11 @@
 <!-- /vaca:footer -->
 
 <!-- vaca:scripts -->
-<script src="../assets/js/i18n/de.js?v=7195d330" defer></script>
-<script src="../assets/js/attribution.js?v=27939a71" defer></script>
-<script src="../assets/js/main.js?v=e3b242cc" defer></script>
-<script src="../assets/js/conversion-ux.js?v=fa3115cf" data-sticky-cta defer></script>
-<script src="../assets/js/forms.js?v=982a8de4" defer></script>
+<script src="../assets/js/i18n/de.js?v=05212f1d" defer></script>
+<script src="../assets/js/attribution.js?v=20db09f5" defer></script>
+<script src="../assets/js/main.js?v=1f99c0d9" defer></script>
+<script src="../assets/js/conversion-ux.js?v=04f6acd6" data-sticky-cta defer></script>
+<script src="../assets/js/forms.js?v=dff874fc" defer></script>
 <!-- /vaca:scripts -->
 </body>
 </html>
