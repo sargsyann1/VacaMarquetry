@@ -81,6 +81,11 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <!-- /vaca:assets -->
+<!-- Page-only style (2026-12-05): public price + status line on the Collection teaser cards. -->
+<style>
+.art-card .art-status { display: block; margin-top: 6px; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-dark); }
+.art-card .art-price { display: block; margin-top: 6px; font-family: var(--font-editorial); font-style: italic; font-size: 1.08rem; color: var(--brass-dark); }
+</style>
 <!-- vaca:alternates -->
 <link rel="canonical" href="https://vacamarquetry.shop/de/">
 <link rel="alternate" hreflang="en" href="https://vacamarquetry.shop/">
@@ -317,7 +322,7 @@
   <source type="image/webp" srcset="../assets/images/artworks/king-of-ararat/cover-480.webp 480w, ../assets/images/artworks/king-of-ararat/cover-800.webp 800w, ../assets/images/artworks/king-of-ararat/cover-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
   <img
             src="../assets/images/artworks/king-of-ararat/cover.jpg" width="1500" height="2000"
-            alt="King of Ararat — handgeschnittenes Intarsienporträt, VaCa Marquetry"
+            alt="The Eternal Roots — handgeschnittenes Intarsienporträt, VaCa Marquetry"
             loading="lazy">
 </picture>
         </a>
@@ -453,8 +458,8 @@
   <section class="section-dark">
     <div class="container grid grid-3" style="gap: var(--space-xl);">
       <div class="stat">
-        <span class="stat-number">400&ndash;900<span style="font-size:0.5em; vertical-align:middle;">+</span></span>
-        <span class="stat-label">Handgeschnittene Holzteile<br>pro Porträt</span>
+        <span class="stat-number">1/1</span>
+        <span class="stat-label">Jedes Werk eigen in Format,<br>Komplexität und Zeit</span>
       </div>
       <div class="stat">
         <span class="stat-number">3&ndash;6</span>
@@ -462,7 +467,7 @@
       </div>
       <div class="stat">
         <span class="stat-number" style="font-size: clamp(2rem, 4vw, 3.4rem);">Italien</span>
-        <span class="stat-label">Vollständig von Hand gefertigt<br>in unserem Atelier</span>
+        <span class="stat-label">Jeder Auftrag von Hand gefertigt<br>in unserem Atelier</span>
       </div>
     </div>
   </section>
@@ -496,7 +501,8 @@
           </div>
           <div class="art-info">
             <h3>Geometric German Shepherd</h3>
-            <span class="art-meta">Tiere &middot; Original</span>
+            <span class="art-meta">Tiere &middot; Sasun Sargsyan &middot; Original</span>
+            <span class="art-price">400 EUR</span>
           </div>
         </a>
 
@@ -507,13 +513,15 @@
   <source type="image/webp" srcset="../assets/images/artworks/king-of-ararat/cover-480.webp 480w, ../assets/images/artworks/king-of-ararat/cover-800.webp 800w, ../assets/images/artworks/king-of-ararat/cover-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
   <img
               src="../assets/images/artworks/king-of-ararat/cover.jpg" width="1500" height="2000"
-              alt="King of Ararat — originale Intarsie von VaCa"
+              alt="The Eternal Roots — originale Intarsie von VaCa"
               loading="lazy">
 </picture>
           </div>
           <div class="art-info">
-            <h3>King of Ararat</h3>
-            <span class="art-meta">Erbe &amp; Kultur &middot; Original</span>
+            <h3>The Eternal Roots</h3>
+            <span class="art-meta">Erbe &amp; Kultur &middot; Sasun Sargsyan &middot; Original</span>
+            <span class="art-status">Verfügbar — letzter Schliff</span>
+            <span class="art-price">1.650 EUR</span>
           </div>
         </a>
 
@@ -530,7 +538,8 @@
           </div>
           <div class="art-info">
             <h3>The Lion Within</h3>
-            <span class="art-meta">Porträts &middot; Original</span>
+            <span class="art-meta">Porträts &middot; Sasun Sargsyan &middot; Original</span>
+            <span class="art-price">2.400 EUR</span>
           </div>
         </a>
 
@@ -616,7 +625,7 @@
     <div class="footer-grid">
       <div>
         <span class="footer-logo">VaCa Marquetry</span>
-        <p style="font-size:0.88rem; opacity:0.65; line-height:1.7;">Intarsienporträts und edle Holzkunst, vollständig von Hand in Pisa, Toskana, gefertigt.</p>
+        <p style="font-size:0.88rem; opacity:0.65; line-height:1.7;">VaCa Marquetry — Originale, handgefertigte Intarsienkunst.</p>
       </div>
       <div>
         <h3>Entdecken</h3>
@@ -649,7 +658,7 @@
     <div class="footer-bottom">
       <span>&copy; 2026 VaCa Marquetry. Alle Rechte vorbehalten.</span>
       <span class="footer-legal"><a href="datenschutz.html">Datenschutzerklärung</a> &middot; <a href="cookie-richtlinie.html">Cookie-Richtlinie</a></span>
-      <span>Handgefertigt in Pisa, Italien</span>
+      <span>Atelier in Pisa, Italien</span>
     </div>
   </div>
 </footer>
@@ -658,7 +667,7 @@
 <!-- vaca:scripts -->
 <script src="../assets/js/i18n/de.js?v=05212f1d" defer></script>
 <script src="../assets/js/attribution.js?v=5b8526f4" defer></script>
-<script src="../assets/js/main.js?v=8da18627" defer></script>
+<script src="../assets/js/main.js?v=3dc09b39" defer></script>
 <script src="../assets/js/conversion-ux.js?v=04f6acd6" data-sticky-cta defer></script>
 <!-- /vaca:scripts -->
 </body>

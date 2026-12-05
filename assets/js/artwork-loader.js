@@ -84,7 +84,7 @@
        engines and social previews see the same text as the HTML. */
 
     var statusText = T.status[data.status] || T.status.other;
-    set('aw-availability', statusText);
+    set('aw-availability', data.statusLabel || statusText);   /* e.g. "Available — Final Finishing" */
     var badge = document.getElementById('aw-availability');
     if (badge) badge.className = 'artwork-availability ' + (data.status || 'available');
 
@@ -102,7 +102,9 @@
 
     var primaryImg = document.getElementById('aw-primary-img');
     if (primaryImg) {
-      primaryImg.alt = data.title + T.primaryAlt;
+      /* 2026-12-05: keep the page's own alt (it names the real artist, e.g.
+         Ruben Botoyan); the generic "by VaCa Marquetry" text is only a fallback. */
+      primaryImg.alt = primaryImg.getAttribute('alt') || (data.title + T.primaryAlt);
       primaryImg.onerror = function () {
         console.warn('[artwork-loader] cover.jpg not found for', slug);
       };
@@ -117,7 +119,7 @@
       primaryImg.setAttribute('data-lb-group', slug + '-gallery');
       /* Enhanced cover (2026-10): same transparency tag as the gallery */
       if ((data.enhanced || []).indexOf('cover.jpg') !== -1) {
-        primaryImg.alt += T.enhAlt;
+        if (primaryImg.alt.indexOf(T.enhAlt.trim()) === -1) primaryImg.alt += T.enhAlt;
         var frame = primaryImg.parentElement;
         if (frame && !frame.querySelector('.vis-label')) {
           frame.classList.add('is-enhanced');
@@ -167,6 +169,22 @@
 
     var labels = T.gallery;
     var vis = data.visualisations || [];
+    /* 2026-12-05 (owner): concise tags for simulated images instead of the generic
+       "Visualisation" + long technical note. Kind = data.visKinds[file] or the file name. */
+    var VIS_KIND = {
+      en: { interior: 'Interior visualisation', framing: 'Framing visualisation', detail: 'Detail visualisation' },
+      it: { interior: 'Visualizzazione d’ambiente', framing: 'Visualizzazione della cornice', detail: 'Visualizzazione del dettaglio' },
+      de: { interior: 'Raumvisualisierung', framing: 'Rahmenvisualisierung', detail: 'Detailvisualisierung' },
+      fr: { interior: 'Visualisation d’intérieur', framing: 'Visualisation de l’encadrement', detail: 'Visualisation de détail' },
+      es: { interior: 'Visualización de interior', framing: 'Visualización del enmarcado', detail: 'Visualización de detalle' },
+      ru: { interior: 'Визуализация интерьера', framing: 'Визуализация рамы', detail: 'Визуализация детали' },
+      ar: { interior: 'تصوّر لمساحة داخلية', framing: 'تصوّر للإطار', detail: 'تصوّر للتفاصيل' }
+    }[I18N.lang] || null;
+    function visTag(file) {
+      var k = (data.visKinds || {})[file] ||
+        (/interior|lifestyle|wall|gallery|hospital/.test(file) ? 'interior' : /front|frame/.test(file) ? 'framing' : /detail/.test(file) ? 'detail' : '');
+      return (VIS_KIND && VIS_KIND[k]) || T.visLabel;
+    }
     var enh = data.enhanced || [];
 
     /* cover.jpg is already the primary image. Real photos first, then
@@ -180,9 +198,13 @@
       var isEnh = !isVis && enh.indexOf(file) !== -1;
       var thumb = document.createElement('div');
       thumb.className = 'artwork-gallery-thumb' + (isVis ? ' is-visualisation' : '') + (isEnh ? ' is-enhanced' : '');
+      if (isVis) thumb.setAttribute('data-vis-label', visTag(file));   /* read by the viewer (main.js) */
 
       var img = document.createElement('img');
-      img.alt     = data.title + T.gallerySep + (labels[file] || file) + (isVis ? T.visAlt : '') + (isEnh ? T.enhAlt : '');
+      /* Optional per-page overrides (2026-12-05): data.labels[file] and data.altNotes[file] */
+      var own = data.labels || {}, notes = data.altNotes || {};
+      img.alt     = data.title + T.gallerySep + (own[file] || labels[file] || file) +
+                    (notes[file] !== undefined ? notes[file] : (isVis ? ' (' + visTag(file) + ')' : '') + (isEnh ? T.enhAlt : ''));
       img.loading = 'lazy';
       img.onerror = function () {
         console.warn('[artwork-loader] Gallery image missing:', file);
@@ -205,7 +227,7 @@
       if (isVis || isEnh) {
         var tag = document.createElement('span');
         tag.className = 'vis-label';
-        tag.textContent = isVis ? T.visLabel : T.enhLabel;
+        tag.textContent = isVis ? visTag(file) : T.enhLabel;
         thumb.appendChild(tag);
       }
       container.appendChild(thumb);
@@ -245,7 +267,7 @@
     wrap.className = 'artwork-inquiry-wrap';
     wrap.id = 'aw-inquiry-wrap';
 
-    var defaultMsg = T.defaultMsg(data.title);
+    var defaultMsg = data.enquiryMessage || T.defaultMsg(data.title);
 
     /* Privacy policy URL resolved from this script's location (site root) */
     var privacyHref = siteUrl(ROUTES.privacy || 'privacy.html');
@@ -337,6 +359,9 @@
         source_url:    (window.vacaPageUrl ? window.vacaPageUrl() : window.location.href),
         website:       (wrap.querySelector('.hp-field [name="website"]') || {}).value || ''
       };
+      /* 2026-12-05: the enquiry names the artist and the public price (extra keys; Make passes them through) */
+      if (data.artist)   payloadObj.artwork_artist   = data.artist;
+      if (data.priceAmount !== undefined) { payloadObj.artwork_price = data.priceAmount; payloadObj.artwork_currency = data.currency || ''; }
       /* Phase 2 — attach marketing attribution (hidden payload only) */
       var attribution = (window.vacaAttributionPayload && window.vacaAttributionPayload()) || {};
       for (var ak in attribution) {

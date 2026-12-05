@@ -636,11 +636,14 @@ function vacaConsented() {
        displayed caption only (alt text unchanged) */
     if (isVis) shown = shown.replace(LB_VIS_RE, '');
     if (isEnh) shown = shown.replace(LB_ENH_RE, '');
+    /* 2026-12-05: the tag already names the image type, so a trailing "(…)" note is not repeated */
+    if (isVis || isEnh) shown = shown.replace(/\s*\([^()]*\)\s*$/, '');
+    var visHost = isVis && srcImg.closest('[data-vis-label]');
     lbCaption.textContent = shown;
     if (isVis || isEnh) {
       var tag = document.createElement('span');
       tag.className = 'lb-vis';
-      tag.textContent = isVis ? LBT.vis : LBT.enh;
+      tag.textContent = isVis ? ((visHost && visHost.getAttribute('data-vis-label')) || LBT.vis) : LBT.enh;
       lbCaption.appendChild(document.createTextNode(' '));
       lbCaption.appendChild(tag);
     }

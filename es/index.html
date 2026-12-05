@@ -81,6 +81,11 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <!-- /vaca:assets -->
+<!-- Page-only style (2026-12-05): public price + status line on the Collection teaser cards. -->
+<style>
+.art-card .art-status { display: block; margin-top: 6px; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-dark); }
+.art-card .art-price { display: block; margin-top: 6px; font-family: var(--font-editorial); font-style: italic; font-size: 1.08rem; color: var(--brass-dark); }
+</style>
 <!-- vaca:alternates -->
 <link rel="canonical" href="https://vacamarquetry.shop/es/">
 <link rel="alternate" hreflang="en" href="https://vacamarquetry.shop/">
@@ -317,7 +322,7 @@
   <source type="image/webp" srcset="../assets/images/artworks/king-of-ararat/cover-480.webp 480w, ../assets/images/artworks/king-of-ararat/cover-800.webp 800w, ../assets/images/artworks/king-of-ararat/cover-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
   <img
             src="../assets/images/artworks/king-of-ararat/cover.jpg" width="1500" height="2000"
-            alt="King of Ararat — retrato de marquetería cortado a mano, VaCa Marquetry"
+            alt="The Eternal Roots — retrato de marquetería cortado a mano, VaCa Marquetry"
             loading="lazy">
 </picture>
         </a>
@@ -453,8 +458,8 @@
   <section class="section-dark">
     <div class="container grid grid-3" style="gap: var(--space-xl);">
       <div class="stat">
-        <span class="stat-number">400&ndash;900<span style="font-size:0.5em; vertical-align:middle;">+</span></span>
-        <span class="stat-label">Piezas de madera cortadas a mano<br>por retrato</span>
+        <span class="stat-number">1/1</span>
+        <span class="stat-label">Cada obra única en tamaño,<br>complejidad y tiempo</span>
       </div>
       <div class="stat">
         <span class="stat-number">3&ndash;6</span>
@@ -462,7 +467,7 @@
       </div>
       <div class="stat">
         <span class="stat-number" style="font-size: clamp(2rem, 4vw, 3.4rem);">Italia</span>
-        <span class="stat-label">Hecho íntegramente a mano<br>en nuestro taller</span>
+        <span class="stat-label">Cada encargo hecho a mano<br>en nuestro taller</span>
       </div>
     </div>
   </section>
@@ -496,7 +501,8 @@
           </div>
           <div class="art-info">
             <h3>Geometric German Shepherd</h3>
-            <span class="art-meta">Animales &middot; Original</span>
+            <span class="art-meta">Animales &middot; Sasun Sargsyan &middot; Original</span>
+            <span class="art-price">400 EUR</span>
           </div>
         </a>
 
@@ -507,13 +513,15 @@
   <source type="image/webp" srcset="../assets/images/artworks/king-of-ararat/cover-480.webp 480w, ../assets/images/artworks/king-of-ararat/cover-800.webp 800w, ../assets/images/artworks/king-of-ararat/cover-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
   <img
               src="../assets/images/artworks/king-of-ararat/cover.jpg" width="1500" height="2000"
-              alt="King of Ararat — obra original de marquetería de VaCa"
+              alt="The Eternal Roots — obra original de marquetería de VaCa"
               loading="lazy">
 </picture>
           </div>
           <div class="art-info">
-            <h3>King of Ararat</h3>
-            <span class="art-meta">Patrimonio y cultura &middot; Original</span>
+            <h3>The Eternal Roots</h3>
+            <span class="art-meta">Patrimonio y cultura &middot; Sasun Sargsyan &middot; Original</span>
+            <span class="art-status">Disponible — acabado final</span>
+            <span class="art-price">1650 EUR</span>
           </div>
         </a>
 
@@ -530,7 +538,8 @@
           </div>
           <div class="art-info">
             <h3>The Lion Within</h3>
-            <span class="art-meta">Retratos &middot; Original</span>
+            <span class="art-meta">Retratos &middot; Sasun Sargsyan &middot; Original</span>
+            <span class="art-price">2400 EUR</span>
           </div>
         </a>
 
@@ -616,7 +625,7 @@
     <div class="footer-grid">
       <div>
         <span class="footer-logo">VaCa Marquetry</span>
-        <p style="font-size:0.88rem; opacity:0.65; line-height:1.7;">Retratos de marquetería y arte en madera, realizados íntegramente a mano en Pisa, Toscana.</p>
+        <p style="font-size:0.88rem; opacity:0.65; line-height:1.7;">VaCa Marquetry — Arte original de marquetería hecho a mano.</p>
       </div>
       <div>
         <h3>Descubrir</h3>
@@ -649,7 +658,7 @@
     <div class="footer-bottom">
       <span>&copy; 2026 VaCa Marquetry. Todos los derechos reservados.</span>
       <span class="footer-legal"><a href="privacidad.html">Política de privacidad</a> &middot; <a href="politica-de-cookies.html">Política de cookies</a></span>
-      <span>Hecho a mano en Pisa, Italia</span>
+      <span>Taller en Pisa, Italia</span>
     </div>
   </div>
 </footer>
@@ -658,7 +667,7 @@
 <!-- vaca:scripts -->
 <script src="../assets/js/i18n/es.js?v=257b373b" defer></script>
 <script src="../assets/js/attribution.js?v=5b8526f4" defer></script>
-<script src="../assets/js/main.js?v=8da18627" defer></script>
+<script src="../assets/js/main.js?v=3dc09b39" defer></script>
 <script src="../assets/js/conversion-ux.js?v=04f6acd6" data-sticky-cta defer></script>
 <!-- /vaca:scripts -->
 </body>

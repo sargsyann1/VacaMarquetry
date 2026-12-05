@@ -78,6 +78,11 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <!-- /vaca:assets -->
+<!-- Page-only style (2026-12-05): public price line on Collection cards. -->
+<style>
+.art-card .art-status { display: block; margin-top: 6px; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-dark); }
+.art-card .art-price { display: block; margin-top: 8px; font-family: var(--font-editorial); font-style: italic; font-size: 1.08rem; color: var(--brass-dark); }
+</style>
 <!-- vaca:alternates -->
 <link rel="canonical" href="https://vacamarquetry.shop/collection.html">
 <link rel="alternate" hreflang="en" href="https://vacamarquetry.shop/collection.html">
@@ -114,12 +119,12 @@
   },
   "mainEntity": {
     "@type": "ItemList",
-    "numberOfItems": 9,
+    "numberOfItems": 6,
     "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
-        "url": "https://vacamarquetry.shop/artworks/black-woman.html"
+        "url": "https://vacamarquetry.shop/artworks/geometric-dog-collection-wood-series.html"
       },
       {
         "@type": "ListItem",
@@ -129,37 +134,22 @@
       {
         "@type": "ListItem",
         "position": 3,
-        "url": "https://vacamarquetry.shop/artworks/strength-in-harmony.html"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
         "url": "https://vacamarquetry.shop/artworks/the-lion-within.html"
       },
       {
         "@type": "ListItem",
+        "position": 4,
+        "url": "https://vacamarquetry.shop/artworks/strength-in-harmony.html"
+      },
+      {
+        "@type": "ListItem",
         "position": 5,
-        "url": "https://vacamarquetry.shop/artworks/geometric-dog-collection-wood-series.html"
+        "url": "https://vacamarquetry.shop/artworks/the-sovereign.html"
       },
       {
         "@type": "ListItem",
         "position": 6,
         "url": "https://vacamarquetry.shop/artworks/eagle.html"
-      },
-      {
-        "@type": "ListItem",
-        "position": 7,
-        "url": "https://vacamarquetry.shop/artworks/tiger.html"
-      },
-      {
-        "@type": "ListItem",
-        "position": 8,
-        "url": "https://vacamarquetry.shop/artworks/ren.html"
-      },
-      {
-        "@type": "ListItem",
-        "position": 9,
-        "url": "https://vacamarquetry.shop/artworks/rose.html"
       }
     ]
   }
@@ -245,7 +235,7 @@
 
   <!-- ================================================================
        GALLERY — Editorial portrait grid
-       4 available artworks. The Sovereign is in the Private Collection.
+       Exactly six available works, by price (owner brief, 2026-12-05). Black Woman, Tiger, Ren and Rose moved to the Private Collection.
 
        Layout:
          Row 1  → 3 equal cards (span 2 of 6 columns each)
@@ -262,79 +252,7 @@
 
       <div class="gallery-editorial" id="collection-grid">
 
-        <!-- 1. Black Woman — cover.jpg -->
-        <a href="artworks/black-woman.html" class="art-card" data-category="portraits">
-          <div class="art-thumb">
-            <picture>
-  <source type="image/webp" srcset="assets/images/artworks/black-woman/cover-480.webp 480w, assets/images/artworks/black-woman/cover-800.webp 800w, assets/images/artworks/black-woman/cover-1200.webp 1200w" sizes="(max-width: 500px) 100vw, (max-width: 860px) 50vw, (max-width: 1280px) 30vw, 380px">
-  <img
-              src="assets/images/artworks/black-woman/cover.jpg" width="1499" height="2000"
-              alt="Black Woman — original marquetry portrait by VaCa Marquetry"
-              loading="lazy">
-</picture>
-          </div>
-          <div class="art-info">
-            <h3>Black Woman</h3>
-            <span class="art-meta">Portraits &middot; Original</span>
-            <span class="art-description">A study in luminosity and dignity. Pale ash gives way to walnut shadow — warmth that no paint can replicate.</span>
-          </div>
-        </a>
-
-        <!-- 2. King of Ararat — cover.jpg -->
-        <a href="artworks/king-of-ararat.html" class="art-card" data-category="heritage">
-          <div class="art-thumb">
-            <picture>
-  <source type="image/webp" srcset="assets/images/artworks/king-of-ararat/cover-480.webp 480w, assets/images/artworks/king-of-ararat/cover-800.webp 800w, assets/images/artworks/king-of-ararat/cover-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
-  <img
-              src="assets/images/artworks/king-of-ararat/cover.jpg" width="1500" height="2000"
-              alt="King of Ararat — original marquetry artwork by VaCa Marquetry"
-              loading="lazy">
-</picture>
-          </div>
-          <div class="art-info">
-            <h3>King of Ararat</h3>
-            <span class="art-meta">Heritage &amp; Cultural Works &middot; Original</span>
-            <span class="art-description">Rooted in Armenian memory and the sacred mountain. Deep wenge and amboyna — identity held without nostalgia.</span>
-          </div>
-        </a>
-
-        <!-- 3. Strength in Harmony — cover.jpg -->
-        <a href="artworks/strength-in-harmony.html" class="art-card" data-category="portraits">
-          <div class="art-thumb">
-            <picture>
-  <source type="image/webp" srcset="assets/images/artworks/strength-in-harmony/cover-480.webp 480w, assets/images/artworks/strength-in-harmony/cover-800.webp 800w, assets/images/artworks/strength-in-harmony/cover-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
-  <img
-              src="assets/images/artworks/strength-in-harmony/cover.jpg" width="1499" height="2000"
-              alt="Strength in Harmony — original marquetry portrait by VaCa Marquetry"
-              loading="lazy">
-</picture>
-          </div>
-          <div class="art-info">
-            <h3>Strength in Harmony</h3>
-            <span class="art-meta">Portraits &middot; Original</span>
-            <span class="art-description">Two presences. Two grain directions. A double portrait that insists on the connection it depicts.</span>
-          </div>
-        </a>
-
-        <!-- 4. The Lion Within — cover.jpg -->
-        <a href="artworks/the-lion-within.html" class="art-card" data-category="portraits">
-          <div class="art-thumb">
-            <picture>
-  <source type="image/webp" srcset="assets/images/artworks/the-lion-within/cover-480.webp 480w, assets/images/artworks/the-lion-within/cover-800.webp 800w, assets/images/artworks/the-lion-within/cover-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
-  <img
-              src="assets/images/artworks/the-lion-within/cover.jpg" width="1493" height="2000"
-              alt="The Lion Within — original marquetry portrait by VaCa Marquetry"
-              loading="lazy">
-</picture>
-          </div>
-          <div class="art-info">
-            <h3>The Lion Within</h3>
-            <span class="art-meta">Portraits &middot; Original</span>
-            <span class="art-description">850 pieces. Contained strength — not the lion that roars, but the one that rests with total awareness.</span>
-          </div>
-        </a>
-
-        <!-- 5. Geometric German Shepherd — cover.jpg -->
+        <!-- 1. geometric-dog-collection-wood-series — EUR 400 (owner, 2026-12-05) -->
         <a href="artworks/geometric-dog-collection-wood-series.html" class="art-card" data-category="animals">
           <div class="art-thumb">
             <picture>
@@ -347,87 +265,106 @@
           </div>
           <div class="art-info">
             <h3>Geometric German Shepherd</h3>
-            <span class="art-meta">Collection &middot; Wood Marquetry Animals</span>
-            <span class="art-description">125 precisely cut wood fragments. Fragmentation and reconstruction of form — identity and strength rendered in natural wood.</span>
+            <span class="art-meta">Collection &middot; Sasun Sargsyan &middot; Wood Marquetry Animals</span>
+            <span class="art-description">Fragmentation and reconstruction of form — identity and strength rendered in natural wood.</span>
+            <span class="art-price">EUR 400</span>
           </div>
         </a>
 
-        <!-- Eagle — cover.jpg (enhanced image, labelled; 2026-10) -->
+        <!-- 2. king-of-ararat — EUR 1650 (owner, 2026-12-05) -->
+        <a href="artworks/king-of-ararat.html" class="art-card" data-category="heritage">
+          <div class="art-thumb">
+            <picture>
+  <source type="image/webp" srcset="assets/images/artworks/king-of-ararat/cover-480.webp 480w, assets/images/artworks/king-of-ararat/cover-800.webp 800w, assets/images/artworks/king-of-ararat/cover-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
+  <img
+              src="assets/images/artworks/king-of-ararat/cover.jpg" width="1500" height="2000"
+              alt="The Eternal Roots — original marquetry artwork by VaCa Marquetry"
+              loading="lazy">
+</picture>
+          </div>
+          <div class="art-info">
+            <h3>The Eternal Roots</h3>
+            <span class="art-meta">Heritage &amp; Cultural Works &middot; Sasun Sargsyan &middot; Original</span>
+            <span class="art-description">Rooted in Armenian memory and the sacred mountain — identity held without nostalgia.</span>
+            <span class="art-status">Available — Final Finishing</span>
+            <span class="art-price">EUR 1,650</span>
+          </div>
+        </a>
+
+        <!-- 3. the-lion-within — EUR 2400 (owner, 2026-12-05) -->
+        <a href="artworks/the-lion-within.html" class="art-card" data-category="portraits">
+          <div class="art-thumb">
+            <picture>
+  <source type="image/webp" srcset="assets/images/artworks/the-lion-within/cover-480.webp 480w, assets/images/artworks/the-lion-within/cover-800.webp 800w, assets/images/artworks/the-lion-within/cover-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
+  <img
+              src="assets/images/artworks/the-lion-within/cover.jpg" width="1493" height="2000"
+              alt="The Lion Within — original marquetry portrait by VaCa Marquetry"
+              loading="lazy">
+</picture>
+          </div>
+          <div class="art-info">
+            <h3>The Lion Within</h3>
+            <span class="art-meta">Portraits &middot; Sasun Sargsyan &middot; Original</span>
+            <span class="art-description">Approx. 425 pieces. Contained strength — not the lion that roars, but the one that rests with total awareness.</span>
+            <span class="art-price">EUR 2,400</span>
+          </div>
+        </a>
+
+        <!-- 4. strength-in-harmony — EUR 2950 (owner, 2026-12-05) -->
+        <a href="artworks/strength-in-harmony.html" class="art-card" data-category="portraits">
+          <div class="art-thumb">
+            <picture>
+  <source type="image/webp" srcset="assets/images/artworks/strength-in-harmony/cover-480.webp 480w, assets/images/artworks/strength-in-harmony/cover-800.webp 800w, assets/images/artworks/strength-in-harmony/cover-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
+  <img
+              src="assets/images/artworks/strength-in-harmony/cover.jpg" width="1499" height="2000"
+              alt="Strength in Harmony — original marquetry portrait by VaCa Marquetry"
+              loading="lazy">
+</picture>
+          </div>
+          <div class="art-info">
+            <h3>Strength in Harmony</h3>
+            <span class="art-meta">Portraits &middot; Sasun Sargsyan &middot; Original</span>
+            <span class="art-description">Two presences. Two grain directions. A double portrait that insists on the connection it depicts.</span>
+            <span class="art-price">EUR 2,950</span>
+          </div>
+        </a>
+
+        <!-- 5. the-sovereign — EUR 4200 (owner, 2026-12-05) -->
+        <a href="artworks/the-sovereign.html" class="art-card" data-category="portraits">
+          <div class="art-thumb">
+            <picture>
+  <source type="image/webp" srcset="assets/images/artworks/the-sovereign/cover-480.webp 480w, assets/images/artworks/the-sovereign/cover-800.webp 800w, assets/images/artworks/the-sovereign/cover-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
+  <img
+              src="assets/images/artworks/the-sovereign/cover.jpg" width="1500" height="1945"
+              alt="The Sovereign — original marquetry portrait by VaCa Marquetry"
+              loading="lazy">
+</picture>
+          </div>
+          <div class="art-info">
+            <h3>The Sovereign</h3>
+            <span class="art-meta">Portraits &middot; Sasun Sargsyan &middot; Original</span>
+            <span class="art-description">Approx. 710 pieces. A portrait of uncommon stillness and authority — a work for a wall that can hold it.</span>
+            <span class="art-price">EUR 4,200</span>
+          </div>
+        </a>
+
+        <!-- 6. eagle — USD 6095 (owner, 2026-12-05) -->
         <a href="artworks/eagle.html" class="art-card" data-category="animals">
           <div class="art-thumb">
             <picture>
   <source type="image/webp" srcset="assets/images/artworks/eagle/cover-480.webp 480w, assets/images/artworks/eagle/cover-800.webp 800w, assets/images/artworks/eagle/cover-1200.webp 1200w, assets/images/artworks/eagle/cover.webp 1364w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
   <img
               src="assets/images/artworks/eagle/cover.jpg" width="1364" height="1705"
-              alt="Eagle — original marquetry artwork by VaCa Marquetry (enhanced image)"
+              alt="Eagle — marquetry by Ruben Botoyan (enhanced image)"
               loading="lazy">
 </picture>
             <span class="vis-label">Enhanced image</span>
           </div>
           <div class="art-info">
             <h3>Eagle</h3>
-            <span class="art-meta">Animals &middot; Original</span>
+            <span class="art-meta">Animals &middot; Ruben Botoyan &middot; Original</span>
             <span class="art-description">An eagle in flight, cut by hand from natural wood veneer — layered feathers against a mountain ground.</span>
-          </div>
-        </a>
-
-        <!-- Tiger — cover.jpg (enhanced image, labelled; 2026-10) -->
-        <a href="artworks/tiger.html" class="art-card" data-category="animals">
-          <div class="art-thumb">
-            <picture>
-  <source type="image/webp" srcset="assets/images/artworks/tiger/cover-480.webp 480w, assets/images/artworks/tiger/cover-800.webp 800w, assets/images/artworks/tiger/cover-1200.webp 1200w, assets/images/artworks/tiger/cover.webp 1364w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
-  <img
-              src="assets/images/artworks/tiger/cover.jpg" width="1364" height="1705"
-              alt="Tiger — original marquetry artwork by VaCa Marquetry (enhanced image)"
-              loading="lazy">
-</picture>
-            <span class="vis-label">Enhanced image</span>
-          </div>
-          <div class="art-info">
-            <div class="nfs-badges"><span class="badge-nfs">Not for Sale</span></div>
-            <h3>Tiger</h3>
-            <span class="art-meta">Animals &middot; Original</span>
-            <span class="art-description">A tiger stepping out of a dark figured-wood ground, its striped coat cut by hand in natural wood veneer.</span>
-          </div>
-        </a>
-
-        <!-- Ren — cover.jpg (enhanced image, labelled; 2026-10) -->
-        <a href="artworks/ren.html" class="art-card" data-category="animals">
-          <div class="art-thumb">
-            <picture>
-  <source type="image/webp" srcset="assets/images/artworks/ren/cover-480.webp 480w, assets/images/artworks/ren/cover-800.webp 800w, assets/images/artworks/ren/cover.webp 1122w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
-  <img
-              src="assets/images/artworks/ren/cover.jpg" width="1122" height="1402"
-              alt="Ren — original marquetry artwork by VaCa Marquetry (enhanced image)"
-              loading="lazy">
-</picture>
-            <span class="vis-label">Enhanced image</span>
-          </div>
-          <div class="art-info">
-            <div class="nfs-badges"><span class="badge-nfs">Not for Sale</span></div>
-            <h3>Ren</h3>
-            <span class="art-meta">Animals &middot; Original</span>
-            <span class="art-description">A dog portrait in warm and pale wood veneers, resting on a two-tone ground.</span>
-          </div>
-        </a>
-
-        <!-- Rose — cover.jpg (enhanced image, labelled; 2026-10) -->
-        <a href="artworks/rose.html" class="art-card" data-category="floral">
-          <div class="art-thumb">
-            <picture>
-  <source type="image/webp" srcset="assets/images/artworks/rose/cover-480.webp 480w, assets/images/artworks/rose/cover-800.webp 800w, assets/images/artworks/rose/cover.webp 1083w" sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (max-width: 1280px) 30vw, 380px">
-  <img
-              src="assets/images/artworks/rose/cover.jpg" width="1083" height="1354"
-              alt="Rose — original marquetry artwork by VaCa Marquetry (enhanced image)"
-              loading="lazy">
-</picture>
-            <span class="vis-label">Enhanced image</span>
-          </div>
-          <div class="art-info">
-            <div class="nfs-badges"><span class="badge-nfs">Not for Sale</span></div>
-            <h3>Rose</h3>
-            <span class="art-meta">Floral &middot; Original</span>
-            <span class="art-description">A single rose in pale wood veneers on a dark, straight-grained ground, in an ornate white frame.</span>
+            <span class="art-price">USD 6,095</span>
           </div>
         </a>
 
@@ -455,7 +392,7 @@
     <div class="container">
       <div class="wall-caption">
         <span class="eyebrow">Featured Work</span>
-        <p>The Lion Within &mdash; wood veneer marquetry, shown in situ</p>
+        <p>The Lion Within &mdash; wood veneer marquetry, shown in a room visualisation</p>
       </div>
     </div>
   </section>
@@ -510,7 +447,7 @@
       </h2>
       <div class="seam center"></div>
       <p class="opacity-75" style="max-width:520px; margin:0 auto var(--space-lg);">
-        Certain pieces are held permanently in the artist&rsquo;s private collection — milestones in the evolution of VaCa Marquetry. They are shown at exhibitions but are not available for acquisition.
+        Certain pieces by VaCa Marquetry artists are held permanently in the private collection — milestones in the evolution of VaCa Marquetry. They are not available for acquisition.
       </p>
       <a href="not-for-sale.html" class="btn btn-ghost">View the Private Collection &rarr;</a>
     </div>
@@ -537,7 +474,7 @@
     <div class="footer-grid">
       <div>
         <span class="footer-logo">VaCa Marquetry</span>
-        <p style="font-size:0.88rem; opacity:0.65; line-height:1.7;">Handmade marquetry portraits and fine wood art, crafted entirely by hand in Pisa, Tuscany.</p>
+        <p style="font-size:0.88rem; opacity:0.65; line-height:1.7;">VaCa Marquetry — Original handcrafted marquetry art.</p>
       </div>
       <div>
         <h3>Explore</h3>
@@ -570,7 +507,7 @@
     <div class="footer-bottom">
       <span>&copy; 2026 VaCa Marquetry. All rights reserved.</span>
       <span class="footer-legal"><a href="privacy.html">Privacy Policy</a> &middot; <a href="cookie-policy.html">Cookie Policy</a></span>
-      <span>Handmade in Pisa, Italy</span>
+      <span>Studio in Pisa, Italy</span>
     </div>
   </div>
 </footer>
@@ -579,7 +516,7 @@
 <!-- vaca:scripts -->
 <script src="assets/js/i18n/en.js?v=cf88a51e" defer></script>
 <script src="assets/js/attribution.js?v=5b8526f4" defer></script>
-<script src="assets/js/main.js?v=8da18627" defer></script>
+<script src="assets/js/main.js?v=3dc09b39" defer></script>
 <!-- /vaca:scripts -->
 </body>
 </html>

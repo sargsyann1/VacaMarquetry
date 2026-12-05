@@ -2,17 +2,29 @@
   "title": "Strength in Harmony",
   "slug": "strength-in-harmony",
   "status": "available",
-  "price": "Price on Request",
+  "price": "EUR 2,950",
+  "priceAmount": 2950,
+  "currency": "EUR",
+  "artist": "Sasun Sargsyan",
   "category": "Portrait",
-  "pieceCount": "Approx. 540",
-  "materials": "Natural wood veneer marquetry on birch panel",
-  "dimensions": "40 × 60 cm (16 × 24 in)",
-  "weight": "Approx. 3.2 kg",
+  "pieceCount": "Approx. 500",
+  "materials": "Natural wood veneer marquetry",
+  "dimensions": "59 × 79 × 5 cm",
+  "panels": "5 separate panels",
+  "weight": "3 kg",
   "year": "2024",
-  "finish": "Matte acrylic varnish sealant",
-  "framed": "Unframed — arrives ready to hang or frame",
-  "certificate": true,
-  "shipping": "White-glove fine art courier, worldwide, fully insured in transit",
+  "edition": "One of a Kind",
   "story": "A double portrait that resists easy reading. Two presences, two grain directions, two emotional temperatures — placed side by side in a composition that cannot be separated from the relationship it depicts. The contrast between the lighter and deeper veneer palettes is not a stylistic choice: it is the subject of the work. Harmony does not require sameness. These two figures are distinct and inseparable in the same breath.",
-  "gallery": ["cover.jpg", "wall.jpg", "lifestyle.jpg", "detail-01.jpg", "detail-02.jpg"]
+  "gallery": [
+    "cover.jpg",
+    "wall.jpg",
+    "lifestyle.jpg",
+    "detail-01.jpg",
+    "detail-02.jpg"
+  ],
+  "visualisations": [
+    "wall.jpg",
+    "lifestyle.jpg"
+  ],
+  "enquiryMessage": "I would like to acquire \"Strength in Harmony\" by Sasun Sargsyan (EUR 2,950). Could you confirm its availability and the shipping options to my country?"
 }

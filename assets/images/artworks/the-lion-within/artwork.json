@@ -2,17 +2,29 @@
   "title": "The Lion Within",
   "slug": "the-lion-within",
   "status": "available",
-  "price": "Price on Request",
+  "price": "EUR 2,400",
+  "priceAmount": 2400,
+  "currency": "EUR",
+  "artist": "Sasun Sargsyan",
   "category": "Portrait",
-  "pieceCount": "Approx. 850",
-  "materials": "Natural wood veneer marquetry on birch panel",
-  "dimensions": "50 × 75 cm (20 × 30 in)",
-  "weight": "Approx. 5.1 kg",
+  "pieceCount": "Approx. 425",
+  "materials": "Natural wood veneer marquetry",
+  "dimensions": "54 × 64 × 5 cm",
+  "weight": "3 kg",
   "year": "2024",
-  "finish": "Matte acrylic varnish sealant",
-  "framed": "Unframed — arrives ready to hang or frame",
-  "certificate": true,
-  "shipping": "White-glove fine art courier, worldwide, fully insured in transit",
-  "story": "A meditation on contained strength. This portrait uses the boldest grain directions and deepest veneer contrasts in the collection — areas where most marquetry softens into approximation, this work insists on precision. The jaw and brow required over three weeks of cutting alone. Power, in this portrait, is not displayed. It is held. The lion within is never the one that roars.",
-  "gallery": ["cover.jpg", "wall.jpg", "lifestyle.jpg", "detail-01.jpg", "gallery.jpg"]
+  "edition": "One of a Kind",
+  "story": "A meditation on contained strength. This portrait uses the boldest grain directions and deepest veneer contrasts in the collection — areas where most marquetry softens into approximation, this work insists on precision. Power, in this portrait, is not displayed. It is held. The lion within is never the one that roars.",
+  "gallery": [
+    "cover.jpg",
+    "wall.jpg",
+    "lifestyle.jpg",
+    "detail-01.jpg",
+    "gallery.jpg"
+  ],
+  "visualisations": [
+    "wall.jpg",
+    "lifestyle.jpg",
+    "gallery.jpg"
+  ],
+  "enquiryMessage": "I would like to acquire \"The Lion Within\" by Sasun Sargsyan (EUR 2,400). Could you confirm its availability and the shipping options to my country?"
 }

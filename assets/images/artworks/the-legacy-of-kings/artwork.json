@@ -1,0 +1,33 @@
+{
+  "title": "The Legacy of Kings",
+  "slug": "the-legacy-of-kings",
+  "status": "not_for_sale",
+  "price": "Private Collection — Not for Sale",
+  "artist": "Ruben Botoyan",
+  "category": "Animals",
+  "pieceCount": "Approx. 530",
+  "materials": "Natural wood veneer marquetry",
+  "dimensions": "49.5 × 73.5 cm",
+  "edition": "One of a Kind",
+  "story": "An adult lion and its cub walk forward together through a rocky landscape. The work speaks of what passes from one generation to the next: strength, wisdom, protection and legacy.",
+  "gallery": [
+    "original.jpg",
+    "process-01.jpg",
+    "detail-01.jpg",
+    "interior.jpg"
+  ],
+  "enhanced": [],
+  "visualisations": [
+    "detail-01.jpg",
+    "interior.jpg"
+  ],
+  "labels": {
+    "process-01.jpg": "Work in progress — original photo",
+    "detail-01.jpg": "Detail of the lion’s head",
+    "interior.jpg": "In an interior"
+  },
+  "visKinds": {
+    "detail-01.jpg": "detail",
+    "interior.jpg": "interior"
+  }
+}

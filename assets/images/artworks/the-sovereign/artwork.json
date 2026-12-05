@@ -1,19 +1,19 @@
 {
   "title": "The Sovereign",
   "slug": "the-sovereign",
-  "status": "not_for_sale",
-  "price": "Private Collection — Not for Sale",
+  "status": "available",
+  "price": "EUR 4,200",
+  "priceAmount": 4200,
+  "currency": "EUR",
+  "artist": "Sasun Sargsyan",
   "category": "Portrait",
-  "pieceCount": "Over 910",
-  "materials": "Natural wood veneer marquetry on birch panel",
-  "dimensions": "60 × 90 cm (24 × 36 in)",
-  "weight": "Approx. 7.4 kg",
+  "pieceCount": "Approx. 710",
+  "materials": "Natural wood veneer marquetry",
+  "dimensions": "52 × 70 × 5 cm",
+  "weight": "Approx. 4 kg",
   "year": "2024",
-  "finish": "Matte acrylic varnish sealant",
-  "framed": "Unframed — arrives ready to hang or frame",
-  "certificate": true,
-  "shipping": "White-glove fine art courier, worldwide, fully insured in transit",
-  "story": "The largest and most complex original in the collection. More than 910 veneer pieces — individually selected, cut, and placed over six weeks — converge into a portrait of uncommon stillness and authority. The Sovereign does not ask to be noticed. It simply is. This is a work for a wall that can hold it: one that becomes the room it occupies, and defines every space it enters.",
+  "edition": "One of a Kind",
+  "story": "Approximately 710 veneer pieces, each cut by hand, converge into a portrait of uncommon stillness and authority. The Sovereign does not ask to be noticed. It simply is. This is a work for a wall that can hold it: one that becomes the room it occupies, and defines every space it enters.",
   "gallery": [
     "cover.jpg",
     "wall.jpg",
@@ -21,5 +21,11 @@
     "detail-01.jpg",
     "detail-02.jpg",
     "detail-03.jpg"
-  ]
+  ],
+  "visualisations": [
+    "wall.jpg",
+    "lifestyle.jpg",
+    "detail-03.jpg"
+  ],
+  "enquiryMessage": "I would like to acquire \"The Sovereign\" by Sasun Sargsyan (EUR 4,200). Could you confirm its availability and the shipping options to my country?"
 }
