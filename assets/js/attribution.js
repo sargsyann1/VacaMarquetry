@@ -319,7 +319,7 @@
     id: 'AW-18268154934',         /* Google Ads account tag (ADS handoff WEB-01, 2026-12-04) */
     labels: {
       portrait_inquiry:     'tkDKCMvCj88cELbY94ZE', /* primary — "Commission Lead" (7682122059), portrait form */
-      generate_lead:        '',   /* TODO (WEB-10): artwork enquiry form — label from the ADS project */
+      generate_lead:        'o1egCMDogsYdELbY94ZE', /* secondary — "VaCa Artwork Acquisition Enquiry" (7931475008), artwork enquiry form (WEB-10, 2026-12-05) */
       contact_submit:       '',   /* TODO (WEB-10): contact form */
       trade_inquiry_submit: '',   /* TODO (WEB-10): trade form */
       whatsapp_click:       ''    /* TODO (WEB-10): secondary — WhatsApp click */
@@ -335,8 +335,15 @@
   /* Fire a GA4 event and, when configured, the matching Google Ads
      conversion. Drop-in replacement for gtag('event', name, params).
      Never throws. */
+  /* WEB-10: transaction ids that already produced a Google Ads conversion on this page */
+  var adsSentTx = {};
   window.vacaTrackConversion = function (eventName, params) {
     params = params || {};
+    /* WEB-10 opt-in (artwork and portrait forms): the Ads conversion is sent only if consent
+       was granted when the form was submitted, so a conversion queued before consent
+       can never be released by a later Accept. Never forwarded to GA4. */
+    var adsNeedsConsent = params.ads_require_consent === true;
+    delete params.ads_require_consent;
     if (typeof window.gtag !== 'function') return;
     var label = VACA_ADS.labels[eventName];
     if (QA) {
@@ -350,6 +357,11 @@
     }
     try { window.gtag('event', eventName, params); } catch (e) {}
     if (!adsReady || !label) return;
+    if (adsNeedsConsent && !consentGranted()) return;                       /* WEB-10 consent at submit time */
+    if (params.transaction_id) {                                             /* WEB-10 one conversion per enquiry */
+      if (adsSentTx[params.transaction_id]) return;
+      adsSentTx[params.transaction_id] = true;
+    }
     try {
       var conv = { send_to: VACA_ADS.id + '/' + label };
       if (params.value !== undefined) { conv.value = params.value; conv.currency = params.currency || 'EUR'; }

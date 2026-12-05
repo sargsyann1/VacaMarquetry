@@ -74,7 +74,7 @@
 
   function track(eventName, params) {
     if (window.vacaTrackConversion) { window.vacaTrackConversion(eventName, params); }
-    else if (typeof gtag === 'function') { gtag('event', eventName, params); }
+    else if (typeof gtag === 'function') { delete params.ads_require_consent; gtag('event', eventName, params); }
   }
 
   /* Funnel diagnostics (WEB-11): GA4 only, no personal data */
@@ -204,7 +204,8 @@
             event_label: LANG === 'en' ? 'custom_portrait' : 'custom_portrait_' + LANG,
             budget: budgetEl ? budgetEl.value : '',
             photos_count: photoCount,
-            page_language: LANG
+            page_language: LANG,
+            ads_require_consent: true   /* WEB-10 (owner, 2026-12-05): Ads conversion only if consent was granted at submit time */
           });
         })
         .catch(function (err) {

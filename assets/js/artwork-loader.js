@@ -263,6 +263,14 @@
   function buildInquiryForm(ctaEl, data, slug) {
     var ARTWORK_WEBHOOK_URL = 'https://hook.eu2.make.com/0fw3v3txv385q8e4olynxkjypujvjs3p';
 
+    /* WEB-10 (2026-12-05): one id per enquiry form, reused if the visitor retries after an
+       error. Sent to Make/Airtable ("Enquiry ID") and as the Google Ads transaction_id, so
+       one enquiry is never counted twice. Random, no personal data. */
+    var enquiryId = 'awq-' + ((window.crypto && typeof window.crypto.randomUUID === 'function')
+      ? window.crypto.randomUUID()
+      : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10));
+    var enquirySent = false;
+
     var wrap = document.createElement('div');
     wrap.className = 'artwork-inquiry-wrap';
     wrap.id = 'aw-inquiry-wrap';
@@ -357,7 +365,8 @@
         artwork_slug:  slug,
         artwork_url:   (window.vacaPageUrl ? window.vacaPageUrl() : window.location.href),
         source_url:    (window.vacaPageUrl ? window.vacaPageUrl() : window.location.href),
-        website:       (wrap.querySelector('.hp-field [name="website"]') || {}).value || ''
+        website:       (wrap.querySelector('.hp-field [name="website"]') || {}).value || '',
+        enquiry_id:    enquiryId
       };
       /* 2026-12-05: the enquiry names the artist and the public price (extra keys; Make passes them through) */
       if (data.artist)   payloadObj.artwork_artist   = data.artist;
@@ -380,14 +389,18 @@
           var success = document.getElementById('ai-success');
           if (inner)   inner.style.display   = 'none';
           if (success) success.style.display = 'block';
-          var convParams = { event_category: 'form', event_label: 'artwork_inquiry', artwork_title: data.title, artwork_slug: slug };
+          if (enquirySent) return;   /* WEB-10: this enquiry was already reported */
+          enquirySent = true;
+          /* No value/currency here: an enquiry is not a sale (Ads action 7931475008 uses no value) */
+          var convParams = { event_category: 'form', event_label: 'artwork_inquiry', artwork_title: data.title, artwork_slug: slug,
+                             transaction_id: enquiryId, ads_require_consent: true };
           if (window.vacaTrackConversion) { window.vacaTrackConversion('generate_lead', convParams); }
           else if (typeof gtag === 'function') { gtag('event', 'generate_lead', convParams); }
         })
         .catch(function (err) {
           console.error('[artwork-inquiry]', err);
           if (window.vacaFunnelEvent) {
-            var hm = /HTTP (d+)/.exec((err && err.message) || '');
+            var hm = /HTTP (\d+)/.exec((err && err.message) || '');
             window.vacaFunnelEvent('form_submit_error', { form_id: 'artwork-form', reason: hm ? 'http_' + hm[1] : 'network' });
           }
           submitBtn.disabled = false;
