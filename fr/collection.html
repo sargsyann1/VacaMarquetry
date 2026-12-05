@@ -81,6 +81,7 @@
 <!-- Page-only style (2026-12-05): public price line on Collection cards. -->
 <style>
 .art-card .art-status { display: block; margin-top: 6px; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass-dark); }
+@media (min-width: 861px) { .gallery-editorial .art-card:last-child:nth-child(3n+1) { grid-column: 2; } }
 .art-card .art-price { display: block; margin-top: 8px; font-family: var(--font-editorial); font-style: italic; font-size: 1.08rem; color: var(--brass-dark); }
 </style>
 <!-- vaca:alternates -->
@@ -119,7 +120,7 @@
   },
   "mainEntity": {
     "@type": "ItemList",
-    "numberOfItems": 6,
+    "numberOfItems": 7,
     "itemListElement": [
       {
         "@type": "ListItem",
@@ -149,6 +150,11 @@
       {
         "@type": "ListItem",
         "position": 6,
+        "url": "https://vacamarquetry.shop/fr/oeuvres/the-legacy-of-kings.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
         "url": "https://vacamarquetry.shop/fr/oeuvres/eagle.html"
       }
     ]
@@ -235,7 +241,7 @@
 
   <!-- ================================================================
        GALLERY — Editorial portrait grid
-       Exactly six available works, by price (owner brief, 2026-12-05). Black Woman, Tiger, Ren and Rose moved to the Private Collection.
+       Seven available works, by price (owner, 2026-12-05: The Legacy of Kings added at USD 5,750). Black Woman, Tiger, Ren and Rose are in the Private Collection.
 
        Layout:
          Row 1  → 3 equal cards (span 2 of 6 columns each)
@@ -348,7 +354,26 @@
           </div>
         </a>
 
-        <!-- 6. eagle — USD 6095 (owner, 2026-12-05) -->
+        <!-- 6. the-legacy-of-kings — USD 5750 (owner, 2026-12-05: moved from the Private Collection) -->
+        <a href="oeuvres/the-legacy-of-kings.html" class="art-card" data-category="animals">
+          <div class="art-thumb">
+            <picture>
+              <source type="image/webp" srcset="../assets/images/artworks/the-legacy-of-kings/original-480.webp 480w, ../assets/images/artworks/the-legacy-of-kings/original.webp 644w" sizes="(max-width: 700px) 100vw, 50vw">
+              <img
+                src="../assets/images/artworks/the-legacy-of-kings/original.jpg" width="644" height="960"
+                alt="The Legacy of Kings par Ruben Botoyan — collection privée (photo d’origine)"
+                loading="lazy">
+            </picture>
+          </div>
+          <div class="art-info">
+            <h3>The Legacy of Kings</h3>
+            <span class="art-meta">Animaux &middot; Ruben Botoyan &middot; Original</span>
+            <span class="art-description">Une œuvre de Ruben Botoyan : un lion adulte et son lionceau en placage de bois naturel — la force, la sagesse, la protection et l’héritage transmis d’une génération à l’autre.</span>
+            <span class="art-price">5 750 USD</span>
+          </div>
+        </a>
+
+        <!-- 7. eagle — USD 6095 (owner, 2026-12-05) -->
         <a href="oeuvres/eagle.html" class="art-card" data-category="animals">
           <div class="art-thumb">
             <picture>

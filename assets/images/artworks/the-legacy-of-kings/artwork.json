@@ -1,8 +1,10 @@
 {
   "title": "The Legacy of Kings",
   "slug": "the-legacy-of-kings",
-  "status": "not_for_sale",
-  "price": "Private Collection — Not for Sale",
+  "status": "available",
+  "price": "USD 5,750",
+  "priceAmount": 5750,
+  "currency": "USD",
   "artist": "Ruben Botoyan",
   "category": "Animals",
   "pieceCount": "Approx. 530",
@@ -29,5 +31,6 @@
   "visKinds": {
     "detail-01.jpg": "detail",
     "interior.jpg": "interior"
-  }
+  },
+  "enquiryMessage": "I would like to acquire \"The Legacy of Kings\" by Ruben Botoyan (USD 5,750). Could you confirm its availability and the shipping options to my country?"
 }
