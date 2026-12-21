@@ -85,7 +85,7 @@
     if (!form || !T || !PILOT_OPEN) return;
 
     /* EMPTY = release gate closed (no request is ever made). See the file header before changing this. */
-    var PARTNER_APPLICATION_ENDPOINT = '';
+    var PARTNER_APPLICATION_ENDPOINT = 'https://hook.eu2.make.com/kueiqfje521wbtj3p2ss6nspxjkktpjg';
 
     var submitBtn = document.getElementById('partner-submit');
     var okBox     = document.getElementById('partner-success');
