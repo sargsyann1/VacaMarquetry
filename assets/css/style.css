@@ -966,6 +966,43 @@ section[id], [id].wall-section { scroll-margin-top: 96px; }
 .field--budget select { border-color: var(--brass); }
 .field-hint { margin: 6px 0 0; font-size: 0.76rem; line-height: 1.5; opacity: 0.75; }
 
+/* Partner code (AFF-002): optional, collapsed by default, quiet text-link summary */
+.referral-field { margin-top: calc(-1 * var(--space-sm)); }
+.referral-field > summary {
+  display: inline-block;
+  list-style: none;
+  cursor: pointer;
+  padding: 6px 0;
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  color: var(--charcoal);
+  opacity: 0.75;
+  border-bottom: 1px solid transparent;
+  transition: opacity 180ms ease, border-color 180ms ease;
+}
+.referral-field > summary::-webkit-details-marker { display: none; }
+.referral-field > summary::after { content: " +"; color: var(--brass); }
+.referral-field[open] > summary::after { content: " \2013"; }
+.referral-field > summary:hover,
+.referral-field > summary:focus-visible { opacity: 1; border-bottom-color: var(--brass); outline: none; }
+.referral-field[open] > summary { margin-bottom: var(--space-sm); }
+.referral-field input { max-width: 280px; text-transform: uppercase; letter-spacing: 0.08em; }
+.referral-field input::placeholder { text-transform: none; letter-spacing: normal; }
+/* AFF-003A: "send without a partner code" link-button inside the partner-code error */
+.referral-skip {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--walnut);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.referral-skip:hover,
+.referral-skip:focus-visible { color: var(--brass); outline: none; }
+
 .upload-zone {
   display: block;
   border: 1px dashed var(--brass);
@@ -3963,3 +4000,313 @@ html[lang="ar"] .hero-heading { font-size: clamp(2.6rem, 4.2vw, 4.4rem); line-he
 :lang(es) .pricing-tier.featured::before { content: 'El más elegido'; }
 :lang(ru) .pricing-tier.featured::before { content: 'Выбирают чаще всего'; }
 :lang(ar) .pricing-tier.featured::before { content: 'الأكثر طلبًا'; }
+
+/* --- 41. Cookie banner: separate partner-referral consent (AFF-007A) -----
+   Rendered only when the approved strings exist (cookie.refLabel). */
+.cookie-ref {
+  margin: var(--space-sm) 0 0;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--line-on-dark);
+}
+.cookie-ref-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.cookie-ref-label input {
+  flex-shrink: 0;
+  width: 16px; height: 16px;
+  margin: 3px 0 0;
+  accent-color: var(--brass);
+  cursor: pointer;
+}
+.cookie-ref-hint {
+  margin: 6px 0 0 26px;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  opacity: 0.68;
+}
+[dir="rtl"] .cookie-ref-hint { margin: 6px 26px 0 0; }
+
+/* --- 42. Partner programme page (AFF-007A) -------------------------------
+   Walnut + ivory + restrained brass, on the existing tokens. No new colours. */
+.partner-hero { display: flex; align-items: center; gap: var(--space-lg); }
+.partner-hero > div:first-child { flex: 1.1; }
+.partner-hero .hero-media { aspect-ratio: 3 / 4; max-width: 440px; }
+.partner-hero h1 { font-size: clamp(2.2rem, 3.6vw, 3.6rem); line-height: 1.08; }
+.partner-hero .eyebrow { color: var(--brass); }
+@media (max-width: 900px) {
+  .partner-hero { flex-direction: column; align-items: stretch; }
+  .partner-hero .hero-media { max-width: 100%; }
+}
+.partner-hero__note {
+  margin-top: var(--space-sm);
+  font-size: 0.84rem;
+  opacity: 0.6;
+}
+
+/* Who can join — a quiet grid of professions, no numbers, no claims */
+.partner-who__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding: 0;
+}
+.partner-who__grid li {
+  list-style: none;
+  border: 1px solid var(--line);
+  padding: var(--space-md) var(--space-sm);
+  font-family: var(--font-editorial);
+  font-size: 1.12rem;
+  color: var(--walnut);
+  text-align: center;
+}
+.partner-who__grid li span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brass-dark);
+  opacity: 0.85;
+}
+
+/* How it works — five numbered steps */
+.partner-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  padding: 0;
+}
+.partner-steps li {
+  list-style: none;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--brass-light);
+}
+.partner-steps li > b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  color: var(--brass);
+  margin-bottom: 10px;
+}
+.partner-steps li h3 { font-size: 1.14rem; margin-bottom: 6px; }
+.partner-steps li p { font-size: 0.9rem; opacity: 0.78; margin: 0; }
+
+/* Commission examples */
+.partner-comm {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-lg);
+  font-variant-numeric: tabular-nums;
+}
+.partner-comm caption {
+  caption-side: bottom;
+  padding-top: var(--space-md);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  opacity: 0.7;
+  text-align: left;
+}
+[dir="rtl"] .partner-comm caption { text-align: right; }
+.partner-comm th, .partner-comm td {
+  padding: 14px var(--space-sm);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+[dir="rtl"] .partner-comm th, [dir="rtl"] .partner-comm td { text-align: right; }
+.partner-comm thead th {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  font-weight: 500;
+}
+.partner-comm tbody td { font-family: var(--font-editorial); font-size: 1.2rem; color: var(--walnut); }
+.partner-comm tbody td:last-child { color: var(--brass-dark); }
+
+/* Earnings calculator — local arithmetic only */
+.partner-calc {
+  max-width: 760px;
+  margin: var(--space-lg) auto 0;
+  padding: var(--space-lg);
+  background: var(--bone);
+  border: 1px solid var(--line);
+}
+.partner-calc__row { margin-bottom: var(--space-md); }
+.partner-calc__row label {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-bottom: 10px;
+}
+.partner-calc__row output {
+  display: inline-block;
+  font-family: var(--font-editorial);
+  font-size: 1.3rem;
+  color: var(--walnut);
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.partner-calc input[type="range"] {
+  width: 100%;
+  accent-color: var(--brass);
+}
+.partner-calc__out {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--brass-light);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.partner-calc__out b {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  color: var(--brass-dark);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.partner-calc__label {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+.partner-calc__note { margin: var(--space-md) 0 0; font-size: 0.8rem; line-height: 1.7; opacity: 0.7; }
+
+/* Product categories & free preview */
+.partner-cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+.partner-cat figure { margin: 0; }
+.partner-cat img { width: 100%; height: 100%; display: block; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 35%; }
+.partner-cat picture { display: block; aspect-ratio: 4 / 5; overflow: hidden; }
+.partner-cat h3 { margin-top: var(--space-sm); font-size: 1.3rem; }
+.partner-cat p { font-size: 0.92rem; opacity: 0.78; }
+
+.partner-preview__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+  margin-top: var(--space-lg);
+}
+.partner-preview__grid picture { display: block; aspect-ratio: 4 / 5; overflow: hidden; }
+.partner-preview__grid img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.partner-preview__points { padding: 0; margin: var(--space-md) 0 0; }
+.partner-preview__points li {
+  list-style: none;
+  padding-left: 20px;
+  position: relative;
+  margin-bottom: 10px;
+  font-size: 0.94rem;
+  opacity: 0.82;
+}
+.partner-preview__points li::before {
+  content: '—';
+  position: absolute; left: 0;
+  color: var(--brass);
+}
+[dir="rtl"] .partner-preview__points li { padding-left: 0; padding-right: 20px; }
+[dir="rtl"] .partner-preview__points li::before { left: auto; right: 0; }
+.partner-note {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-left: 2px solid var(--brass-light);
+  font-size: 0.86rem;
+  line-height: 1.7;
+  opacity: 0.8;
+}
+[dir="rtl"] .partner-note { border-left: none; border-right: 2px solid var(--brass-light); }
+
+/* Benefits */
+.partner-benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  padding: 0;
+}
+.partner-benefits li {
+  list-style: none;
+  padding: var(--space-md);
+  border: 1px solid var(--line-on-dark);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+/* Registration form */
+.partner-form__status {
+  display: none;
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--line);
+  background: var(--bone);
+}
+.partner-form__status h3 { font-size: 1.2rem; }
+.partner-form__status p { margin: 0 0 6px; font-size: 0.92rem; opacity: 0.8; }
+.partner-form__ref {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9rem;
+  color: var(--brass-dark);
+  word-break: break-all;
+}
+.partner-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+.partner-consent input {
+  flex-shrink: 0;
+  width: 16px; height: 16px;
+  margin: 3px 0 0;
+  accent-color: var(--brass);
+}
+.partner-mock {
+  margin-top: var(--space-md);
+  padding: 10px var(--space-sm);
+  border: 1px dashed var(--brass-light);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--brass-dark);
+}
+
+@media (max-width: 860px) {
+  .partner-preview__grid { grid-template-columns: 1fr; }
+}
+
+/* AFF-007B-QA: partner page, mobile only. The nine "who can join" chips were one per row (390 px = 1 column) and
+   ten stacked sections each carried 96 px above and below. Two columns for the chips and 72 px section padding on
+   this page only; desktop, other pages and the visual identity are unchanged. */
+@media (max-width: 600px) {
+  .partner-who__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .partner-who__grid li { padding: var(--space-sm) 10px; font-size: 1rem; }
+  section[id^="partner-"] { padding-top: 72px; padding-bottom: 72px; }
+}
+
+/* AFF-007B-QA: the privacy acknowledgement inherited the form-label look (capitals, wide tracking, bold) and a
+   full-width input box: a legal sentence in tracked capitals is hard to read and the tick box was 30 px. */
+.form-card label.partner-consent {
+  text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 0.86rem; color: inherit;
+}
+.form-card .partner-consent input[type="checkbox"] {
+  width: 18px; height: 18px; min-width: 18px; padding: 0; margin: 3px 0 0; accent-color: var(--brass);
+}
