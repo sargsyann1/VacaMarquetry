@@ -213,6 +213,17 @@
       return names;
     }
 
+    /* AFF-007M data minimisation: only scheme + host + path of this page; never the query string, fragment, credentials
+       or ';' path parameters, so no campaign/advertising/click identifiers, e-mail addresses or other parameters can travel in source_url.
+       Deliberately NOT window.vacaPageUrl() (production attribution, which keeps the query string when advertising consent is granted). */
+    function minimalSourceUrl() {
+      try {
+        var l = window.location;
+        if (l.protocol !== 'http:' && l.protocol !== 'https:') return '';
+        return (l.protocol + '//' + l.host + String(l.pathname || '/').split(';')[0]).slice(0, 300);
+      } catch (e) { return ''; }
+    }
+
     function payload() {
       return {
         application_id:     applicationId,
@@ -227,7 +238,7 @@
         message:            val('message'),
         privacy_ack:        !!(form.querySelector('#pf-consent') || {}).checked,
         page_language:      LANG,
-        source_url:         (window.vacaPageUrl ? window.vacaPageUrl() : window.location.href),
+        source_url:         minimalSourceUrl(),
         website:            (form.querySelector('.hp-field [name="website"]') || {}).value || ''
       };
     }
