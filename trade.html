@@ -76,6 +76,15 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <!-- /vaca:assets -->
+<style>
+/* AFF-007P: quiet editorial invitation at the end of the Trade page (text only) */
+.partner-invite { padding: var(--space-xl) 0 var(--space-lg); text-align: center; }
+.partner-invite__inner { max-width: 560px; margin: 0 auto; padding-top: var(--space-lg); border-top: 1px solid var(--line); }
+.partner-invite h2 { font-family: var(--font-editorial); font-weight: 500; font-size: clamp(1.5rem, 2.2vw, 1.9rem); margin: 0 0 var(--space-sm); }
+.partner-invite p { font-size: 0.98rem; line-height: 1.8; opacity: 0.8; margin: 0 0 var(--space-sm); }
+.partner-invite a { font-size: 0.9rem; letter-spacing: 0.02em; color: var(--brass-dark); text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+.partner-invite a:hover, .partner-invite a:focus-visible { color: var(--walnut); border-bottom-color: currentColor; }
+</style>
 <!-- vaca:alternates -->
 <link rel="canonical" href="https://vacamarquetry.shop/trade.html">
 <link rel="alternate" hreflang="en" href="https://vacamarquetry.shop/trade.html">
@@ -475,6 +484,16 @@
     </div>
   </section>
 
+  <section class="partner-invite" aria-labelledby="partner-invite-h">
+    <div class="container">
+      <div class="partner-invite__inner">
+        <h2 id="partner-invite-h">Creative Partnerships</h2>
+        <p>We welcome conversations with photographers, wedding planners and creative professionals who share our appreciation for fine craftsmanship.</p>
+        <a href="partners.html">Explore partnerships&nbsp;<span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <!-- vaca:footer -->
@@ -501,6 +520,7 @@
         <ul>
           <li><a href="the-artist.html">The Artist</a></li>
           <li><a href="journal/">Journal</a></li>
+          <li><a href="partners.html">Partnerships</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
