@@ -379,13 +379,13 @@ section[id], [id].wall-section { scroll-margin-top: 96px; }
 }
 
 .btn-brass {
-  background: var(--brass);
+  background: var(--brass-dark); /* bone on --brass was 3.4:1 */
   color: var(--bone);
-  border-color: var(--brass);
+  border-color: var(--brass-dark);
 }
 .btn-brass:hover {
-  background: var(--brass-dark);
-  border-color: var(--brass-dark);
+  background: #664A25;
+  border-color: #664A25;
   box-shadow: 0 6px 24px rgba(168, 124, 69, 0.32);
 }
 
@@ -1176,7 +1176,8 @@ section[id], [id].wall-section { scroll-margin-top: 96px; }
 
 /* ── Back link ─────────────────────────────────────────────────────────── */
 .artwork-back {
-  padding: var(--space-md) 0 var(--space-sm);
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-sm);
 }
 .artwork-back a {
   font-size: 0.72rem;
@@ -1335,7 +1336,7 @@ section[id], [id].wall-section { scroll-margin-top: 96px; }
   font-size: 0.78rem;
   line-height: 1.6;
   color: var(--charcoal);
-  opacity: 0.58;
+  opacity: 0.74;
   margin: 0 0 4px;
 }
 
@@ -2470,7 +2471,7 @@ body.has-cookie-banner[style*="--vaca-banner-h"] .wa-float {
 .form-privacy {
   font-size: 0.74rem;
   line-height: 1.55;
-  opacity: 0.75;
+  color: rgba(58, 45, 34, 0.8);
   margin: var(--space-sm) 0 0;
   text-align: center;
 }
@@ -2480,7 +2481,7 @@ body.has-cookie-banner[style*="--vaca-banner-h"] .wa-float {
 .cookie-text .cookie-link { color: var(--brass-light, #C9A570); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 
 /* 8 — Footer legal links */
-.footer-legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.site-footer .footer-legal a { color: inherit; opacity: 1; text-decoration: underline; text-underline-offset: 2px; }
 
 /* 9 — Contact page studio card */
 .studio-card .studio-name { margin: var(--space-xs) 0 4px; }
@@ -3164,7 +3165,7 @@ button.filter-btn {
   }
   /* "Back to collection": 44px target, stronger contrast. The row's own
      padding shrinks by the same amount, so the artwork does not move down. */
-  .artwork-back { padding: 6px 0 0; }
+  .artwork-back { padding-top: 6px; padding-bottom: 0; }
   .artwork-back a {
     display: inline-flex;
     align-items: center;

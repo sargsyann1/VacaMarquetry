@@ -455,6 +455,7 @@ function vacaConsented() {
   var LB_ENH_RE = new RegExp('\\s*\\((?:' + LBT.enhNote + ')\\)', 'i');
   lb.setAttribute('aria-label', LBT.viewer);
   lb.setAttribute('aria-hidden', 'true');
+  lb.inert = true; /* closed viewer: no keyboard focus inside */
   lb.innerHTML =
     '<button class="lb-close" aria-label="' + LBT.close + '">&#215;</button>' +
     '<div class="lb-viewer">' +
@@ -576,6 +577,7 @@ function vacaConsented() {
     document.body.classList.add('lb-open');
     lb.classList.add('is-open');
     lb.setAttribute('aria-hidden', 'false');
+    lb.inert = false;
     lbClose.focus();
     resetTransform(false);
     loadSlide(gIdx, iIdx);
@@ -606,6 +608,7 @@ function vacaConsented() {
     lbOpen = false;
     lb.classList.remove('is-open');
     lb.setAttribute('aria-hidden', 'true');
+    lb.inert = true;
     document.body.classList.remove('lb-open');
     resetTransform(false);
     lbMuseumFrame.style.transform = ''; lbMuseumFrame.style.opacity = '';
